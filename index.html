@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Portal oficial de documentação e changelogs da Suite Binária, ferramenta para edição de ROMs Pokémon da terceira geração.">
+  <title>Suite Binária — Documentação e Changelogs</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Suite <span>Binária</span></a>
+    <nav class="nav" data-i18n-aria-label="siteLanguageNav" aria-label="Selecionar idioma da página">
+      <button type="button" data-site-lang="pt-br" aria-pressed="true">Português (Brasil)</button>
+      <button type="button" data-site-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-site-lang="es" aria-pressed="false">Español</button>
+      <button type="button" data-site-lang="fr" aria-pressed="false">Français</button>
+      <button type="button" data-site-lang="it" aria-pressed="false">Italiano</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Suite Binária</h1>
+      <p class="lead" data-i18n="heroLead">Ferramenta de edição para ROMs Pokémon da terceira geração, com perfis próprios para Emerald, FireRed, Ruby, Sapphire e LeafGreen em suas versões 1.0 / Rev 0.</p>
+      <div class="meta">
+        <span class="pill">Pokémon Gen III</span>
+        <span class="pill" data-i18n="supportedRoms">5 ROMs suportadas</span>
+        <span class="pill" data-i18n="availableLanguages">5 idiomas</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section changelog-section">
+    <div class="wrap">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker" data-i18n="historyKicker">Histórico de versões</span>
+          <h2 data-i18n="changelogHeading">Changelog</h2>
+          <p class="section-intro" data-i18n="changelogIntro">Selecione uma versão e o idioma do changelog para visualizar as informações diretamente nesta página.</p>
+        </div>
+      </div>
+
+      <div class="changelog-panel">
+        <div class="changelog-controls">
+          <label class="field">
+            <span data-i18n="versionLabel">Versão do changelog</span>
+            <select id="changelog-version" data-i18n-aria-label="versionAria" aria-label="Selecionar versão do changelog">
+              <option value="initial-release" selected data-i18n="initialRelease">Release Inicial</option>
+              <option value="v0.02">v0.02</option>
+              <option value="v0.03">v0.03</option>
+              <option value="v0.04">v0.04</option>
+            </select>
+          </label>
+
+          <div class="language-picker" data-i18n-aria-label="changelogLanguageAria" aria-label="Selecionar idioma do changelog">
+            <span class="language-picker-label" data-i18n="changelogLanguageLabel">Idioma do changelog</span>
+            <div class="language-buttons">
+              <button type="button" data-changelog-lang="pt-br" aria-pressed="false">Português</button>
+              <button type="button" data-changelog-lang="en" aria-pressed="false">English</button>
+              <button type="button" data-changelog-lang="es" aria-pressed="false">Español</button>
+              <button type="button" data-changelog-lang="fr" aria-pressed="false">Français</button>
+              <button type="button" data-changelog-lang="it" aria-pressed="false">Italiano</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="changelog-status" class="sr-only" aria-live="polite"></p>
+
+        <div id="changelog-content" class="changelog-viewer" aria-live="polite" aria-busy="false">
+          <div class="changelog-placeholder">
+            <strong data-i18n="selectLanguage">Escolha um idioma.</strong>
+            <span data-i18n="changelogWillLoad">O changelog da versão selecionada será carregado aqui.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap" data-i18n="footer">Suite Binária · Histórico de versões</div>
+</footer>
+
+<script src="assets/site-i18n.js" defer></script>
+<script src="assets/changelog.js" defer></script>
+</body>
+</html>
