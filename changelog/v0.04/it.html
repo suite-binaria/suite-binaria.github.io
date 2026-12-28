@@ -1,0 +1,118 @@
+<article class="changelog-article" lang="it">
+<h3>Suite Binária v0.04 — Changelog</h3>
+<p>La novità principale della v0.04 è il cambio di linguaggio: il programma è stato riscritto da Python a C++. Gli editor, le scorciatoie e le funzioni sono gli stessi, e il Pokémon Editor ha una nuova scheda per i cry.</p>
+<p>Cosa cambia nell'uso:</p>
+<ul>
+<li>Il programma si apre in meno della metà del tempo: circa 0,5 secondi, contro 1,4 nella v0.03.</li>
+<li>Gli editor si aprono più velocemente. Il Pokémon Editor impiega circa la metà del tempo, e il Trainer Editor un terzo in meno.</li>
+<li>La lettura e la scrittura della ROM richiedono circa il 15% di tempo in meno.</li>
+<li>L'uso della memoria è sceso di circa il 35%.</li>
+<li>La cartella contiene molti meno file, perché le librerie di Python non ci sono più. Sono 19 file in totale.</li>
+<li>I dati interni sono in un unico file, <code>Data\SuiteBinaria.sbdata</code>. Le lingue restano nella cartella <code>Data\Lang</code> e possono essere modificate.</li>
+<li>I progetti (<code>.sbproj</code>) e i file <code>.offset</code> della v0.03 si aprono normalmente.</li>
+</ul>
+<p>I tempi sono stati misurati sullo stesso computer, con la ROM di Emerald. Su altri computer i valori cambiano.</p>
+<p>Oltre al port, questa versione corregge 55 problemi che esistevano già nella versione in Python. Le sezioni qui sotto mostrano cosa succedeva e com'è ora.</p>
+<p>Testato con Emerald, Fire Red, Leaf Green, Ruby e Sapphire (Rev 0) e con una ROM hack di Emerald.</p>
+<h4>1. Schermate</h4>
+<ul>
+<li>Pokémon Editor: nuova scheda Cry, accanto al Pokédex. Riproduce, esporta e importa i cry in WAV, uno alla volta o tutti insieme.</li>
+<li>Cry: il Growl può usare lo stesso cry o avere un suono proprio.</li>
+<li>Cry: l'importazione accetta WAV senza compressione (PCM), fino a 30 secondi, e converte il suono nel formato del gioco.</li>
+<li>Cry: il Totale cry viene letto dal gioco e può essere cambiato nelle ROM con la tabella espansa.</li>
+<li>Sprites: nuova opzione Anim, che alterna i due frame del Front Sprite in un solo riquadro. Appare solo nelle ROM di Emerald.</li>
+<li>Sprites: cambiando il valore di Front Anim o Back Anim, l'animazione della ROM viene riprodotta nell'anteprima Battle Sprite Position. Back Anim riproduce le sue tre versioni di seguito. Solo nelle ROM di Emerald.</li>
+<li>Sprites: Front Anim, Back Anim e Anim Delay ora si fermano al valore valido più alto (150, 25 e 255 nell'Emerald originale), con un avviso accanto a ogni campo. I massimi di Front e Back Anim si possono cambiare nell'INI Editor.</li>
+<li>Evoluzioni: le icone del Pokémon e dello strumento sono animate. Lo strumento 0 mostra l'icona del Pokémon 0.</li>
+<li>TM/HM e Tutors: il segno della mossa appresa ora è nero.</li>
+<li>Le schede Sprites, Evoluzioni, Learnsets ed Egg Moves sono state riorganizzate per usare meglio lo spazio.</li>
+<li>Le finestre PokéAPI (Base Stats, Learnsets, Egg Moves e Pokédex), quella dei metodi di evoluzione personalizzati e quella dell'offset del Learnset sono più piccole e senza spazi vuoti.</li>
+</ul>
+<h4>2. Trainer Editor</h4>
+<ul>
+<li>Cambiare l'indirizzo della party permetteva di scrivere sopra la tabella degli allenatori, l'intestazione della ROM o la party di un altro allenatore. Ora questi indirizzi vengono rifiutati.</li>
+<li>In Decap, l'opzione per cambiare anche il nome delle classi restava selezionata cambiando progetto, e una classe usata da più allenatori poteva essere rinominata per errore. Ora torna a "Solo allenatore".</li>
+<li>L'importazione accettava file con campi mancanti o valori fuori dal limite. Ora il file viene rifiutato e viene mostrato il motivo.</li>
+<li>Importare un JSON che non era di un allenatore causava un errore interno. Ora il programma avvisa che il JSON non è valido e mostra il nome del file.</li>
+<li>Importare un file inesistente o danneggiato mostrava un messaggio tecnico in inglese. Ora il motivo appare nella lingua scelta.</li>
+<li>In portoghese, il testo dell'Held Item appariva in disordine nel messaggio di conferma.</li>
+</ul>
+<h4>3. Item Editor</h4>
+<ul>
+<li>Registrare una funzione personalizzata cancellava funzioni già registrate per altre ROM in <code>ItemFunctions.json</code>. Ora vengono conservate tutte.</li>
+<li>In Leaf Green, Ruby e Sapphire, i nomi personalizzati delle funzioni di campo e di lotta non apparivano riaprendo l'editor, anche se erano salvati. Ora appaiono.</li>
+<li>Se <code>ItemFunctions.json</code> aveva un formato sbagliato, il contenuto veniva scartato senza avviso registrando una funzione. Ora il file viene conservato e appare un avviso.</li>
+<li>Scartando le modifiche, l'elenco selezionava uno strumento e i campi ne mostravano un altro. Ora l'elenco e i campi restano sullo stesso strumento.</li>
+</ul>
+<h4>4. Ability, Item e Move Editor</h4>
+<ul>
+<li>Le descrizioni oltre il limite (8 KB nell'Ability Editor, 16 KB nell'Item e nel Move Editor) venivano scritte, e poi la ROM non si apriva più nel programma. Ora vengono rifiutate prima della scrittura.</li>
+<li>Digitare <code>&lt;FF&gt;</code> nella descrizione di una mossa causava un errore interno. Ora il testo si può correggere, e non viene salvato finché non è valido.</li>
+</ul>
+<h4>5. Pokémon Editor</h4>
+<ul>
+<li>Sprites: l'anteprima poteva continuare a mostrare l'immagine vecchia dopo una modifica. Ora mostra quello che c'è nella ROM.</li>
+<li>Sprites: nei Pokémon con il Front Sprite e l'AnimationMon negli stessi dati, importare un'immagine di un solo frame faceva fallire l'esportazione fino alla riapertura della ROM. Ora l'esportazione funziona subito dopo.</li>
+<li>Sprites: in Emerald, alcune importazioni venivano rifiutate con un avviso di aree di dati sovrapposte. Ora lo sprite viene importato.</li>
+<li>Sprites: importare o usare Auto Position con l'indirizzo dello sprite o della palette vuoto mostrava un errore tecnico in inglese. Ora il motivo appare nella lingua scelta.</li>
+<li>Sprites: il messaggio di esportazione completata non appariva mai. Ora appare nel suggerimento del pulsante.</li>
+<li>Egg Moves: l'ID zero o una mossa fuori dalla tabella causavano un errore interno, anche durante l'importazione. Ora viene mostrato il motivo e non cambia nulla.</li>
+<li>Egg Moves: nelle specie senza mosse, l'avviso appariva tagliato. Ora si vede per intero.</li>
+<li>Pokédex: la categoria accettava <code>&lt;FF&gt;</code> in mezzo al nome, e il testo risultava tagliato nel gioco. Ora viene rifiutato.</li>
+</ul>
+<h4>6. Trade Editor</h4>
+<ul>
+<li>In Emerald, Ruby e Sapphire, lo strumento sorteggiato poteva essere scritto con ID 0 quando c'erano strumenti con lo stesso nome. Ora viene scritto lo strumento sorteggiato.</li>
+<li>Nel Trade Editor e in Egg Moves, se un altro programma modificava la ROM con la finestra aperta, il salvataggio cancellava quella modifica. Ora il programma avvisa e non scrive.</li>
+</ul>
+<h4>7. Wild Encounter</h4>
+<ul>
+<li>L'editor scriveva anche quando la tabella degli incontri era già non valida. Ora non scrive e chiede di riaprirlo.</li>
+<li>L'avviso di tasso fuori da 0 a 255 appariva sempre in inglese. Ora segue la lingua scelta.</li>
+<li>Cercando le tabelle delle mappe nella ROM, la fine di una tabella poteva essere confusa con un'altra. Ora la ricerca distingue le due.</li>
+</ul>
+<h4>8. File .offset, INI Editor e Define.cfg</h4>
+<ul>
+<li>L'indirizzo di <code>WildMonHeaders</code> digitato nell'INI Editor veniva accettato, ma non veniva salvato nel <code>.offset</code> e si perdeva riaprendo. Ora l'indirizzo valido viene salvato e quello non valido viene rifiutato.</li>
+<li>Salvando i limiti delle tabelle, le modifiche fatte al <code>.offset</code> dall'esterno, con la finestra aperta, venivano sostituite senza avviso. Ora il programma avvisa e non scrive.</li>
+<li>Un <code>.offset</code> che puntava la tabella degli scambi o i nomi delle Abilities all'intestazione della ROM veniva accettato, e il salvataggio danneggiava l'intestazione. Ora l'indirizzo viene rifiutato.</li>
+<li>Salvare le impostazioni cancellava da <code>Define.cfg</code> le sezioni extra e le note dell'utente. Ora tutto viene conservato.</li>
+<li><code>Define.cfg</code>, gli aliases o le Hidden Abilities salvati in un formato diverso da UTF-8 causavano un errore interno. Ora appare un avviso con il nome del file.</li>
+</ul>
+<h4>9. Progetti e backup</h4>
+<ul>
+<li>Creare un progetto, salvare tutto con Wild Encounter aperto e poi annullare poteva lasciare il progetto attuale non aggiornato, fino a non poterlo più riaprire. Ora il progetto viene aggiornato insieme alla ROM.</li>
+<li>Scrivere dal Trainer Editor lasciava il progetto non aggiornato fino al salvataggio successivo. Ora viene aggiornato a ogni scrittura.</li>
+<li>I backup (<code>.sbbak</code>) con voci ripetute o indirizzi oltre la dimensione della ROM venivano accettati, e il ripristino poteva annullare la modifica sbagliata. Ora il file viene rifiutato.</li>
+<li>Nei backup del vecchio formato, le modifiche fatte al <code>.sbbak</code> dall'esterno venivano sostituite senza avviso. Ora la scrittura viene rifiutata.</li>
+<li>Alcuni backup danneggiati causavano un errore interno all'apertura. Ora appare un avviso.</li>
+</ul>
+<h4>10. Importazione ed esportazione</h4>
+<ul>
+<li>Esportare in una cartella senza permesso di scrittura bloccava il programma. Ora l'avviso appare subito.</li>
+<li>Scrivere o esportare sopra un file di sola lettura lasciava un file temporaneo nella cartella. Nel caso della ROM, erano 16 MB o più per tentativo. Ora non resta nulla.</li>
+<li>Importare Abilities, strumenti, mosse o dati dei Pokémon da un file non in UTF-8 causava un errore interno, senza avviso. Ora appare un avviso e non cambia nulla.</li>
+</ul>
+<h4>11. PokéAPI</h4>
+<ul>
+<li>Dopo un errore, il download continuava a richiedere dati anche se in pausa o annullato. Ora in questi casi non parte nessuna nuova richiesta.</li>
+<li>Gli elementi salvati durante l'annullamento non entravano nel conteggio né nella barra di avanzamento. Ora il conteggio include tutto ciò che è stato salvato.</li>
+<li>Con il download in pausa, l'avviso tornava a dire che stava scaricando. Ora l'avviso di pausa resta.</li>
+<li>Una modifica in coda veniva comunque scritta nella ROM dopo la chiusura della finestra. Ora non viene scritto nulla dopo la chiusura.</li>
+<li>Pokédex: una risposta con l'ID di un altro Pokémon veniva accettata e salvata con l'ID sbagliato. Ora viene rifiutata.</li>
+<li>Un file di cache in un formato inatteso causava un errore interno finché non veniva cancellato a mano. Ora viene scartato e scaricato di nuovo.</li>
+<li>Se <code>PokeAPIPreservation.json</code> era danneggiato, preservare un Pokémon cancellava le preferenze delle altre ROM. Ora il file viene conservato e appare un avviso.</li>
+<li>Aliases: un nome salvato per un Pokémon che non esiste nella ROM aperta veniva sostituito dal primo dell'elenco durante il salvataggio. Ora il nome salvato viene conservato.</li>
+<li>Aliases: cambiando il nome, il suggerimento continuava ad annunciare forme che non erano più nell'elenco. Ora scompare insieme a loro.</li>
+<li>Nella revisione del Pokédex, con il programma in portoghese, "Descrição" diventava "Description" cambiando Pokémon. Ora il nome segue la lingua scelta.</li>
+</ul>
+<h4>12. Lingue e interfaccia</h4>
+<ul>
+<li>Diversi avvisi, suggerimenti e finestre restavano in portoghese con un'altra lingua scelta. Sono stati tradotti in inglese, spagnolo, italiano e francese.</li>
+<li>Alcuni messaggi di errore apparivano in parte in portoghese, o dicevano solo che l'operazione non poteva essere completata. Ora mostrano il motivo nella lingua scelta.</li>
+<li>I messaggi di scrittura di Player Y ed Enemy Altitude non avevano traduzione. Ora sono tradotti.</li>
+<li>L'avviso della cartella UserData senza permesso di scrittura appariva sempre in portoghese. Ora segue la lingua salvata o quella di Windows.</li>
+<li>Se la cartella delle lingue era assente o danneggiata, il programma si chiudeva con un errore interno. Ora appare un avviso che spiega cosa fare.</li>
+<li>Alcuni campi con modifiche in sospeso non ricevevano il bordo dorato. Ora lo ricevono tutti.</li>
+</ul>
+</article>
