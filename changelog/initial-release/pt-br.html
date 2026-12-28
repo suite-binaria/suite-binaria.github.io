@@ -1,0 +1,1132 @@
+<article class="changelog-article" lang="pt-BR">
+<h3>Suite Binária — Release Inicial</h3>
+<p>Esta seção registra os recursos presentes na primeira versão pública da Suite Binária. O conteúdo está sendo reconstruído a partir da versão original e será detalhado por áreas da ferramenta.</p>
+
+<h4>Visão geral</h4>
+<p>A Release Inicial apresenta a base da <strong>Suite Binária</strong>, reunindo em uma única ferramenta diferentes recursos para edição de ROMs Pokémon da terceira geração.</p>
+<p>A janela principal foi pensada para servir como o ponto de partida do programa. É nela que a ROM é carregada, que os principais recursos gerais ficam disponíveis e de onde são abertos os diferentes editores.</p>
+
+<h4>Interface principal</h4>
+<p>Ao iniciar a Suite Binária sem uma ROM carregada, a janela informa que <strong>nenhuma ROM está aberta</strong> e mantém os editores indisponíveis.</p>
+<p>Depois que uma ROM compatível é carregada com sucesso, a Suite identifica o jogo, mostra qual ROM está em uso e libera os recursos que dependem dela.</p>
+<p>Na parte superior da janela ficam as opções gerais <strong>Opções, Projeto, Histórico, Ferramentas, Configurações, PokéAPI Data e Idiomas</strong>. A área central concentra os botões dos editores, que serão apresentados separadamente nas próximas partes deste changelog.</p>
+
+<h4>Opções</h4>
+<p>O menu <strong>Opções</strong> reúne os comandos mais básicos para trabalhar com uma ROM.</p>
+<p><strong>Abrir ROM</strong> permite selecionar uma ROM GBA para utilizar na Suite. O mesmo comando pode ser acessado com <code>Ctrl+O</code>.</p>
+<p>Depois de uma ROM ser carregada corretamente, ela também passa a aparecer em <strong>Recentes</strong>. A lista mantém até <strong>5 ROMs</strong>, sempre com as mais utilizadas recentemente no topo.</p>
+<p>Uma ROM só entra nessa lista depois de ser carregada com sucesso. Caso um arquivo tenha sido movido ou apagado, a entrada inválida é removida quando o usuário tenta utilizá-la.</p>
+<p>A opção <strong>Limpar recentes</strong> apaga apenas essa lista de atalhos; nenhuma ROM é apagada ou modificada.</p>
+<p>O menu ainda possui <strong>Sair</strong>, com o atalho <code>Ctrl+Q</code>, para fechar a Suite.</p>
+
+<h4>Projetos</h4>
+<p>Além de abrir uma ROM diretamente, a Release Inicial permite criar um <strong>projeto da Suite Binária</strong>.</p>
+<p>Um projeto serve para manter reunidas configurações próprias daquela ROM hack, como ajustes e informações que não devem necessariamente ser usadas em todas as outras ROMs abertas pelo programa.</p>
+<ul>
+<li><strong>Abrir projeto</strong> — <code>Ctrl+Shift+O</code>;</li>
+<li><strong>Criar projeto da ROM atual</strong> — <code>Ctrl+Shift+S</code>;</li>
+<li><strong>Salvar projeto</strong> — <code>Ctrl+Alt+S</code>.</li>
+</ul>
+<p>A ROM não é colocada dentro do arquivo de projeto. Dessa forma, o projeto guarda as configurações necessárias para o trabalho sem transformar o arquivo da Suite em uma cópia da ROM.</p>
+
+<h4>Histórico</h4>
+<p>A Suite Binária também conta com um histórico geral das alterações realizadas durante a sessão.</p>
+<p><strong>Desfazer</strong> (<code>Ctrl+Z</code>) permite voltar uma alteração realizada anteriormente, enquanto <strong>Refazer</strong> (<code>Ctrl+Y</code>) reaplica uma alteração que tenha sido desfeita.</p>
+<p>A opção <strong>Histórico da ROM</strong> (<code>Ctrl+Shift+H</code>) permite consultar as alterações registradas durante o trabalho.</p>
+<p>Há também o <strong>Backup Delta</strong> (<code>Ctrl+Shift+B</code>). Em vez de criar outra cópia completa da ROM a cada alteração, esse sistema pode guardar apenas aquilo que foi modificado. Isso permite manter um histórico de mudanças ocupando menos espaço e também oferece uma forma adicional de recuperação.</p>
+
+<h4>Ferramentas</h4>
+<p>A Release Inicial já inclui algumas ferramentas gerais para ajudar a analisar a ROM antes e depois de realizar alterações.</p>
+<p><strong>Explorador Global de Referências</strong> (<code>Ctrl+Shift+R</code>) ajuda a descobrir onde determinados Pokémon, Moves, Items ou Abilities estão sendo utilizados. Ele é especialmente útil antes de alterar algo que possa estar relacionado a várias partes da ROM.</p>
+<p><strong>Free Space Manager</strong> (<code>Ctrl+Shift+F</code>) auxilia na localização e análise de regiões disponíveis para novos dados. Em termos simples, ajuda a Suite a encontrar locais adequados para inserir novas informações sem simplesmente escrever por cima de conteúdo existente.</p>
+<p><strong>Comparador de ROM / Change Inspector</strong> (<code>Ctrl+Shift+C</code>) mostra o que foi modificado durante a sessão, permitindo conferir os valores anteriores e os novos dados gravados.</p>
+<p><strong>Verificar ROM / Health Check</strong> (<code>Ctrl+Shift+V</code>) realiza uma análise sem modificar a ROM. Seu objetivo é apontar possíveis problemas, referências incorretas ou situações que merecem atenção antes de continuar o trabalho.</p>
+
+<h4>Configurações</h4>
+<p>A opção <strong>Configurações</strong> reúne três áreas gerais visíveis na janela: <strong>Alocação de novos dados</strong>, <strong>Types customizados</strong> e <strong>INI Editor</strong>.</p>
+
+<h4>Alocação de novos dados</h4>
+<p>Em <strong>Free Space</strong>, o usuário informa a partir de qual região da ROM a Suite deve começar a procurar espaço disponível quando precisa inserir ou reapontar novos dados.</p>
+<p>Também é possível escolher qual valor será considerado espaço livre: <code>0xFF</code> ou <code>0x00</code>. A Suite utiliza apenas o tipo selecionado em cada busca, sem misturar os dois.</p>
+<p><code>0xFF</code> é a opção mais segura para uso comum. Ao selecionar <code>0x00</code>, a Suite exibe um aviso porque sequências de zeros também podem fazer parte de dados válidos da ROM. Essa opção é mais indicada para projetos em que o usuário já conhece como o espaço livre foi organizado.</p>
+<p>Essa configuração é utilizada quando diferentes partes da Suite precisam encontrar um novo local para dados que cresceram ou foram movidos.</p>
+
+<h4>Types customizados</h4>
+<p>A Release Inicial permite cadastrar <strong>Types adicionais</strong> utilizados por ROM hacks expandidas.</p>
+<p>Os IDs <code>0–17</code> continuam reservados aos Types originais da terceira geração. Para Types extras, o usuário pode cadastrar um ID entre <code>18–255</code> e definir o nome que deseja ver na Suite.</p>
+<p>Por exemplo, uma ROM hack que já possua <strong>Fairy</strong>, <strong>Sound</strong> ou outro Type próprio pode informar esses IDs para que a Suite os mostre corretamente nos locais em que tipagens são utilizadas.</p>
+<p>Essa configuração <strong>não cria um novo Type dentro da ROM</strong>. Ela informa à Suite como reconhecer e exibir Types que já foram implementados pelo autor da ROM hack.</p>
+<p>Também é possível adicionar novos Types ou remover entradas cadastradas anteriormente.</p>
+
+<h4>INI Editor</h4>
+<p>O botão <strong>INI Editor</strong>, dentro de Configurações, fica disponível quando existe uma ROM carregada.</p>
+<p>Ele permite consultar e ajustar informações usadas pela Suite para localizar tabelas e quantidades específicas daquela ROM, algo especialmente útil em ROM hacks que moveram ou expandiram seus dados.</p>
+<p>Entre os exemplos estão projetos com mais Pokémon, Moves, Items, Abilities, Trainers ou outras estruturas que já não utilizam exatamente os mesmos locais de uma ROM original.</p>
+<p>Os ajustes feitos pelo INI Editor pertencem à ROM ou ao projeto correspondente, em vez de serem simplesmente aplicados a todas as ROMs.</p>
+<p>Dentro do próprio INI Editor também existe a opção de escolher se essa janela deve ser aberta automaticamente sempre que uma ROM for carregada.</p>
+
+<h4>PokéAPI Data</h4>
+<p><strong>PokéAPI Data</strong> abre o gerenciador dos dados utilizados pelas integrações da Suite com a PokéAPI. Ele pode ser usado mesmo sem uma ROM carregada.</p>
+<p>O usuário pode escolher quais conjuntos de dados deseja manter no computador, marcar os dados recomendados ou todos os disponíveis e então realizar o download.</p>
+<p>Há dois comportamentos principais: baixar apenas o que ainda estiver faltando, aproveitando dados já existentes, ou atualizar novamente os conjuntos selecionados.</p>
+<p>O gerenciador também permite controlar downloads em andamento, incluindo <strong>Pausar, Continuar e Cancelar</strong>, além de utilizar mais de um download ao mesmo tempo.</p>
+<p>A opção <strong>Verificar integridade</strong> confere se os dados locais estão válidos. Já <strong>Limpar selecionados</strong> remove apenas os conjuntos escolhidos do cache da PokéAPI, sem alterar a ROM.</p>
+<p>Depois que esses dados são baixados, grande parte das consultas feitas pelos recursos PokéAPI da Suite pode reutilizá-los localmente, evitando baixar as mesmas informações repetidas vezes.</p>
+
+<h4>Idiomas</h4>
+<p>Desde a Release Inicial, a interface da Suite Binária oferece cinco idiomas:</p>
+<p><strong>Português do Brasil, English, Español, Français e Italiano.</strong></p>
+<p>Na primeira execução, a opção <strong>Automático</strong> utiliza o idioma da interface do Windows como referência. Caso o idioma detectado não seja suportado, a Suite utiliza English.</p>
+<p>O usuário também pode selecionar manualmente um dos cinco idiomas, e essa escolha permanece salva para as próximas execuções.</p>
+<p>Para evitar que uma janela já aberta fique parcialmente em um idioma e parcialmente em outro, a troca de idioma fica temporariamente indisponível enquanto algum editor estiver aberto. Depois que os editores forem fechados, a opção volta a ficar disponível.</p>
+<p>A troca modifica apenas os textos da interface da Suite. Ela <strong>não traduz nem altera nomes, textos ou qualquer outro conteúdo existente dentro da ROM</strong>.</p>
+
+<h4>Ability Editor</h4>
+<p>O <strong>Ability Editor</strong> permite consultar e modificar os <strong>nomes e as descrições das Abilities</strong> presentes na ROM. É útil tanto para corrigir textos quanto para adaptar a apresentação de Abilities já existentes em uma ROM hack.</p>
+<p>A janela é dividida em duas áreas: à esquerda ficam a seleção da Ability, seu nome e as opções de importação e exportação; à direita ficam a descrição e os recursos para localizar ou alterar o local em que esse texto está armazenado.</p>
+
+<h5>Seleção e pesquisa de Abilities</h5>
+<p>A lista na parte superior permite escolher qual Ability deseja consultar ou editar. Também é possível digitar parte do nome para encontrar uma entrada mais rapidamente, sem precisar percorrer toda a lista.</p>
+<p>O atalho <code>Ctrl+F</code> leva o usuário diretamente ao campo de pesquisa. Após selecionar uma Ability, o editor exibe seu nome, seu <strong>ID</strong> e a descrição correspondente. O ID serve para identificar a entrada e não pode ser alterado por esse campo.</p>
+
+<h5>Total Abilities</h5>
+<p>O campo <strong>Total Abilities</strong> informa quantas entradas a Suite deve considerar na tabela de Abilities da ROM. Em uma ROM original da terceira geração, essa quantidade normalmente é de <strong>78 Abilities</strong>.</p>
+<p>Em projetos expandidos, o número pode ser ajustado para acompanhar a quantidade que a ROM hack já utiliza, até o limite de <strong>256 entradas</strong> reconhecidas pelo editor.</p>
+<p>É importante destacar que <strong>aumentar esse número não cria novas Abilities nem amplia automaticamente a tabela dentro do jogo</strong>. A opção serve para que a Suite reconheça entradas que já tenham sido preparadas na ROM hack. Caso a configuração não corresponda a dados válidos, a alteração é recusada.</p>
+
+<h5>Edição do nome</h5>
+<p>O campo do nome permite escrever como a Ability deverá aparecer no jogo. Ao terminar, basta clicar em <strong>Renomear</strong> para gravar a alteração.</p>
+<p>Um contador ao lado do campo ajuda a acompanhar o limite disponível. Como a ROM possui um espaço definido para cada nome, nem sempre o número de letras visíveis corresponde exatamente ao espaço utilizado; o editor faz essa conferência antes de salvar.</p>
+<p>Quando um nome é alterado, os outros editores abertos que utilizam nomes de Abilities podem atualizar suas listas para refletir a mudança.</p>
+
+<h5>Decap e Decap All</h5>
+<p>O botão <strong>Decap</strong> ajuda a transformar nomes escritos inteiramente em letras maiúsculas em uma apresentação mais natural. Por exemplo, um nome como <code>INTIMIDATE</code> pode passar a ser exibido como <code>Intimidate</code>.</p>
+<p><strong>Decap</strong> modifica apenas a Ability selecionada. Já <strong>Decap All</strong> aplica o mesmo tratamento aos nomes de todas as Abilities reconhecidas no projeto.</p>
+<p>Antes de executar <strong>Decap All</strong>, a Suite pede confirmação, pois essa opção realiza várias alterações de uma vez.</p>
+
+<h5>Descrições das Abilities</h5>
+<p>Na parte direita da janela, o usuário pode ler e alterar o texto de descrição da Ability selecionada. Após editar, o botão <strong>Salvar</strong> grava o novo texto.</p>
+<p>O indicador <strong>Length</strong> mostra quanto espaço a descrição precisa e quanto já está disponível no local atual. Ele ajuda a perceber quando um texto ficou maior que o anterior.</p>
+<p>Se a nova descrição couber no espaço existente e esse espaço não for compartilhado com outra Ability, a Suite pode aproveitá-lo. Se o texto precisar de mais espaço, ela oferece a possibilidade de encontrar outro local e atualizar a referência automaticamente.</p>
+<p>A ferramenta também toma cuidado com descrições compartilhadas entre diferentes entradas, evitando que a edição de uma Ability altere acidentalmente a descrição de outra.</p>
+
+<h5>Desc. Offset e Repoint</h5>
+<p>O campo <strong>Desc. Offset</strong> indica onde a descrição está localizada dentro da ROM. O botão <strong>Repoint</strong> permite apontar a Ability para uma descrição existente em outro endereço.</p>
+<p>Essa opção é mais voltada a usuários que já trabalham com ROM hacks e conhecem os locais em que seus textos estão armazenados. A Suite confere se o endereço informado contém uma descrição válida antes de aplicar a mudança.</p>
+<p>Para simplesmente escrever uma descrição maior, normalmente <strong>não é necessário informar um endereço manualmente</strong>: o botão <strong>Salvar</strong> pode cuidar desse processo quando for preciso.</p>
+
+<h5>Free Space e Search</h5>
+<p>A seção <strong>Free Space</strong> mostra a região definida nas configurações gerais como ponto de partida para procurar espaço livre na ROM.</p>
+<p>O botão <strong>Search</strong> procura uma região com espaço suficiente para a descrição que está no editor. O endereço encontrado é exibido para consulta.</p>
+<p>Essa busca utiliza as preferências de Free Space configuradas pelo usuário. Encontrar um endereço não significa que ele tenha sido gravado imediatamente: a alteração da descrição continua dependendo do comando de salvamento.</p>
+
+<h5>Importação e exportação</h5>
+<p>O Ability Editor possui quatro botões para facilitar o reaproveitamento de dados entre projetos:</p>
+<ul>
+<li><strong>Import:</strong> importa o nome e a descrição de uma Ability a partir de um arquivo JSON compatível;</li>
+<li><strong>Import All:</strong> permite importar várias Abilities de uma só vez;</li>
+<li><strong>Export:</strong> exporta os dados da Ability selecionada;</li>
+<li><strong>Export All:</strong> exporta o conjunto de Abilities reconhecido na ROM.</li>
+</ul>
+<p>As exportações podem ser feitas em <strong>JSON</strong>, indicado para guardar dados que poderão ser importados novamente, ou em <strong>CSV</strong>, útil para visualizar nomes e descrições em programas de planilhas. <strong>Arquivos CSV servem apenas para exportação; a importação utiliza JSON.</strong></p>
+<p>Ao importar uma Ability individual cujo ID seja diferente do atualmente selecionado, a Suite pergunta onde o conteúdo deverá ser aplicado. Nas importações maiores, ela analisa o arquivo antes de gravar, apresenta uma prévia das alterações e oferece a opção de criar um backup da ROM.</p>
+
+<h5>Cuidados ao editar</h5>
+<p>Se houver alterações ainda não salvas, o editor avisa antes de mudar de Ability ou fechar a janela. Assim, um texto digitado não é descartado silenciosamente.</p>
+<p>As mudanças são conferidas antes e depois da gravação, e operações inválidas são recusadas para reduzir o risco de danificar dados existentes.</p>
+<p><strong>Importante:</strong> o Ability Editor modifica a apresentação e os textos das Abilities. Ele <strong>não cria novos efeitos de batalha nem altera sozinho o funcionamento de uma Ability</strong>; esses comportamentos precisam já existir na ROM hack.</p>
+
+<h4>Item Editor</h4>
+<p>O <strong>Item Editor</strong> permite consultar e modificar diferentes informações dos itens presentes na ROM, como nomes, descrições, preços, ícones e propriedades que determinam como eles são usados no jogo.</p>
+<p>É uma ferramenta útil tanto para ajustar os itens originais quanto para trabalhar com itens adicionais de uma ROM hack. A janela reúne, de um lado, a seleção dos itens e seus gráficos; do outro, a descrição, os efeitos e as configurações gerais.</p>
+
+<h5>Seleção e pesquisa de itens</h5>
+<p>Na parte superior esquerda fica a lista dos itens reconhecidos na ROM. O usuário pode selecionar um item diretamente ou digitar parte de seu nome para encontrá-lo mais rapidamente, sem precisar percorrer toda a lista.</p>
+<p>O atalho <code>Ctrl+F</code> leva o foco até a pesquisa. Ao selecionar outro item, os campos são atualizados para mostrar os dados correspondentes.</p>
+<p>Se houver modificações ainda não salvas, a Suite avisa antes de trocar a seleção para evitar a perda acidental do que estava sendo editado.</p>
+
+<h5>Total Items</h5>
+<p>O campo <strong>Total Items</strong> informa quantas entradas da tabela de itens a Suite deve reconhecer, incluindo a entrada de ID 0.</p>
+<p>Nas ROMs originais, a quantidade varia conforme o jogo: <strong>377 em Emerald, 375 em FireRed e LeafGreen, e 349 em Ruby e Sapphire</strong>.</p>
+<p>Em uma ROM hack com itens adicionais, essa quantidade pode ser configurada para acompanhar a tabela já expandida, respeitando o limite de até <strong>5.000 entradas</strong> aceitas pelo editor.</p>
+<p><strong>Importante:</strong> aumentar o número não cria novos itens nem expande automaticamente a tabela da ROM. A Suite verifica se a quantidade informada pode ser utilizada e, caso encontre um problema, mantém a configuração anterior.</p>
+
+<h5>Nome do item, Renomear e Decap</h5>
+<p>O campo de nome permite modificar como o item aparece dentro do jogo. Após digitar o novo nome, basta clicar em <strong>Renomear</strong> para gravá-lo na ROM.</p>
+<p>Um contador mostra quanto espaço o nome está utilizando. A Suite considera o espaço realmente ocupado pelos dados, que nem sempre corresponde ao número de letras visíveis.</p>
+<p>O botão <strong>Decap</strong> ajuda a transformar nomes totalmente em maiúsculas em uma escrita mais natural. Por exemplo, <code>SUPER POTION</code> pode passar a ser exibido como <code>Super Potion</code>.</p>
+<p>Já <strong>Decap All</strong> realiza esse tratamento em vários nomes de uma só vez. Antes da alteração, os nomes são conferidos; aqueles que não couberem no espaço disponível são preservados, em vez de serem gravados incorretamente.</p>
+
+<h5>Descrição do item</h5>
+<p>O grupo <strong>Descrição</strong> apresenta o texto que explica o item ao jogador. Esse texto pode ser alterado diretamente e gravado pelo botão <strong>Salvar Desc.</strong>.</p>
+<p>O indicador <strong>Length</strong> ajuda a acompanhar o tamanho da descrição. Caso o novo texto seja maior que o espaço disponível, a Suite pode procurar outra região livre da ROM e guardar a descrição ali.</p>
+<p>O campo <strong>Offset</strong> mostra onde a descrição está armazenada. O botão <strong>Repoint</strong> permite indicar manualmente outro endereço que já contenha um texto válido.</p>
+<p>Na maioria das edições comuns, <strong>não é necessário mexer no Offset</strong>: basta alterar a descrição e salvá-la. A Suite também evita sobrescrever silenciosamente um texto que esteja sendo compartilhado por mais de um item.</p>
+
+<h5>Gráficos: Icon e Pal</h5>
+<p>A área <strong>Gráficos</strong> mostra uma prévia do ícone do item e os campos <strong>Icon</strong> e <strong>Pal</strong>, que indicam onde estão armazenados o desenho e suas cores.</p>
+<p>O botão <strong>Repoint</strong> dessa área permite apontar o item para outro ícone e outra paleta já existentes, após verificar se os dados são válidos.</p>
+<p>Com <strong>Import Icon</strong>, é possível utilizar uma imagem <strong>PNG de 24 × 24 pixels</strong>, com até 16 cores apropriadas ao formato utilizado pelo GBA. A Suite prepara os dados para a ROM e, quando necessário, procura um espaço livre para armazená-los.</p>
+<p><strong>Export Icon</strong> salva o ícone atual em PNG, facilitando ajustes em outro editor de imagens ou o reaproveitamento do gráfico.</p>
+<p>Quando vários itens compartilham um gráfico, a importação procura preservar os demais itens. Também pode reaproveitar desenhos e paletas iguais já encontrados na ROM, evitando cópias desnecessárias.</p>
+<p><strong>Compatibilidade:</strong> os recursos de ícones individuais funcionam em <strong>Emerald, FireRed e LeafGreen</strong>. Em <strong>Ruby e Sapphire</strong>, o grupo Gráficos fica indisponível porque essas ROMs não utilizam a mesma estrutura de ícones individuais.</p>
+
+<h5>Parâmetros Gerais</h5>
+<p>O grupo <strong>Parâmetros Gerais</strong> reúne informações que ajudam o jogo a decidir onde um item fica guardado, quanto custa e de que maneira pode ser utilizado.</p>
+<ul>
+<li><strong>Price:</strong> preço definido para o item;</li>
+<li><strong>Pocket:</strong> seção da Bag em que o item aparece, como Items, Balls, Berries ou Key Items, conforme o jogo;</li>
+<li><strong>Hold Effect e Parameter:</strong> informações utilizadas por determinados efeitos e comportamentos dos itens;</li>
+<li><strong>Field Func:</strong> função relacionada ao uso do item fora de batalha;</li>
+<li><strong>Battle Func e Btl Usage:</strong> informações relacionadas ao uso durante as batalhas;</li>
+<li><strong>Type:</strong> classificação interna usada pelo sistema de itens — não é o Type elemental de um Pokémon;</li>
+<li><strong>Key Item Val, Bag Key Itm e Extra Param:</strong> valores adicionais usados pela ROM em situações específicas.</li>
+</ul>
+<p>Algumas opções exibem nomes conhecidos para facilitar a escolha. Quando a ROM utiliza um valor personalizado ou ainda sem nome, a Suite procura preservar e mostrar o valor original, em vez de trocá-lo automaticamente por outro.</p>
+<p>O botão <strong>Salvar</strong> do grupo de seleção grava o preço e as alterações dos Parâmetros Gerais. Os botões de nome, descrição e gráficos possuem seus próprios comandos.</p>
+
+<h5>Index: copiar configurações de outro item</h5>
+<p>O campo <strong>Index</strong> possui uma função especial: permite carregar os Parâmetros Gerais de outro item como ponto de partida para a edição do item atualmente selecionado.</p>
+<p>Por exemplo, se o usuário deseja criar um item com um comportamento semelhante ao de uma Potion, pode informar o índice desse item, conferir os parâmetros carregados e então adaptá-los antes de salvar.</p>
+<p><strong>Alterar o Index não muda o ID do item selecionado, não troca seu nome, descrição ou ícone e não grava nada automaticamente na ROM.</strong> Apenas prepara uma cópia dos parâmetros para revisão.</p>
+
+<h5>Field Func, Battle Func e Custom...</h5>
+<p>Os campos <strong>Field Func</strong> e <strong>Battle Func</strong> apresentam funções conhecidas da ROM com nomes que ajudam a identificar seu uso, como opções relacionadas a medicamentos, recuperação de PP ou utilização de itens em batalha.</p>
+<p>Se uma ROM hack já possui uma função personalizada, a opção <strong>Custom...</strong> permite cadastrar seu endereço e, opcionalmente, um nome para facilitar a identificação na lista.</p>
+<p>Esse cadastro <strong>não cria uma nova função dentro do jogo</strong>. Ele apenas permite selecionar e reconhecer uma função que já foi implementada na ROM hack.</p>
+
+<h5>Item Effects</h5>
+<p>A área <strong>Item Effects</strong>, ao lado da descrição, permite abrir uma janela específica para consultar e modificar os efeitos de vários itens.</p>
+<p>Nela podem ser ajustados comportamentos como:</p>
+<ul>
+<li>recuperar HP ou PP e reviver Pokémon;</li>
+<li>curar problemas de status, como Poison, Burn, Sleep e Paralysis;</li>
+<li>efeitos de PP Up, PP Max, Evolution Stone e Level-Up;</li>
+<li>efeitos de itens de batalha, como X Attack, X Defense e Dire Hit;</li>
+<li>modificações em EVs e Friendship, quando o jogo oferece esse comportamento;</li>
+<li>outros efeitos previstos pela estrutura original, como Guard Spec e Sacred Ash.</li>
+</ul>
+<p>Os controles são organizados por grupos para que o usuário consiga entender o que cada item faz sem precisar editar os dados em hexadecimal. A janela também mostra informações sobre o efeito atualmente armazenado na ROM, úteis para quem deseja conferir detalhes mais avançados.</p>
+<p>O botão <strong>Save Changes</strong> ou o atalho <code>Ctrl+S</code> grava as alterações. <strong>Remove Effect</strong> remove a referência ao efeito da entrada selecionada.</p>
+<p>Se um item ainda não possuir um efeito comum, a Suite pode criar os dados necessários em espaço livre, desde que a ROM ofereça suporte a essa entrada.</p>
+<p><strong>Limitações importantes:</strong> essa ferramenta trabalha com a faixa de itens <strong>13 a 175</strong> prevista pela tabela original. Ela não expande automaticamente o sistema de efeitos do jogo. A <strong>Enigma Berry</strong> também recebe tratamento especial, porque seu efeito pode depender de dados dinâmicos do próprio jogo.</p>
+<p>Há ainda diferenças entre as ROMs: por exemplo, o sistema original de <strong>Emerald</strong> admite reduções de EVs em situações em que o <strong>FireRed</strong> original não oferece o mesmo comportamento. A Suite respeita essas diferenças em vez de apresentar funções que não existem naquela versão.</p>
+
+<h5>Importação e exportação de itens</h5>
+<p>O Item Editor disponibiliza quatro comandos para guardar e reutilizar informações:</p>
+<ul>
+<li><strong>Export INI:</strong> exporta os dados do item selecionado;</li>
+<li><strong>Import INI:</strong> importa dados de um item;</li>
+<li><strong>Export ALL:</strong> exporta os dados de todos os itens reconhecidos;</li>
+<li><strong>Import ALL:</strong> importa vários itens de uma só vez.</li>
+</ul>
+<p>Embora os botões individuais usem o nome histórico <strong>INI</strong>, o formato utilizado para importar os dados é <strong>JSON</strong>. Também existe exportação em <strong>CSV</strong>, útil para consultar os registros em um programa de planilhas, mas arquivos CSV não podem ser importados por essa função.</p>
+<p>O arquivo exportado reúne nomes, descrições e Parâmetros Gerais. O preço e algumas informações de identificação podem aparecer como referência, mas <strong>a importação não modifica automaticamente o preço, o ID interno nem os gráficos</strong>; os ícones possuem comandos próprios.</p>
+<p>Na importação de um item individual, a Suite permite escolher como proceder se o ID do arquivo não coincidir com o item selecionado. Ao importar vários itens, os dados são conferidos antes da gravação, uma prévia é apresentada e pode ser oferecida a criação de um backup.</p>
+
+<h5>Cuidados com o salvamento</h5>
+<p>O editor avisa quando há modificações não salvas antes de trocar de item ou fechar a janela. Também valida valores e endereços antes de escrever na ROM, procurando evitar alterações parciais ou a substituição de dados utilizados por outros itens.</p>
+<p>Essas verificações ajudam a tornar a edição mais segura, mas continuam sendo recomendados backups próprios, especialmente ao trabalhar com ROM hacks que já possuem estruturas modificadas.</p>
+
+
+<h4>Trainer Editor</h4>
+<p>O <strong>Trainer Editor</strong> permite personalizar os treinadores encontrados durante o jogo. Nele, é possível modificar nomes, classes, aparência, músicas de batalha, itens utilizados pelos treinadores e os Pokémon que fazem parte de suas equipes.</p>
+<p>A ferramenta também permite ajustar como o treinador se comporta durante a batalha, escolher golpes específicos para seus Pokémon e reaproveitar configurações de outros treinadores. Tudo fica organizado na mesma janela para facilitar a edição.</p>
+
+<h5>Lista de treinadores e pesquisa</h5>
+<p>Na parte esquerda da janela fica a lista de treinadores disponíveis na ROM, acompanhados de suas respectivas classes.</p>
+<p>O campo <strong>Buscar</strong> permite encontrar um treinador pelo nome ou pela classe. A pesquisa filtra a lista enquanto o usuário digita, sem precisar percorrer todos os registros manualmente.</p>
+<p>Na parte superior também existem dois campos de <strong>ID</strong>: um apresenta o número do treinador em formato decimal e o outro em hexadecimal. Os dois servem para localizar o mesmo treinador de maneiras diferentes; selecionar um ID não altera sua posição ou identificação no jogo.</p>
+
+<h5>Identificação: nome e Trainer Class</h5>
+<p>O grupo <strong>Identificação</strong> reúne o nome do treinador e sua <strong>Trainer Class</strong>, isto é, a categoria exibida pelo jogo, como Youngster, Bug Catcher ou outra classe já existente na ROM.</p>
+<p>O campo <strong>Name</strong> permite alterar o nome individual do treinador. Depois de digitar o texto desejado, o botão <strong>Renomear</strong> grava esse nome.</p>
+<p>Já o campo <strong>Nome da Classe</strong> possui outro botão <strong>Renomear</strong>, usado para mudar o nome da classe selecionada. Existe ainda a <strong>Lista de Classes</strong>, que permite escolher a classe associada àquele treinador.</p>
+<p><strong>Atenção:</strong> o nome de uma Trainer Class é compartilhado por todos os treinadores que utilizam essa mesma classe. Se você renomear a classe <em>Youngster</em>, por exemplo, os demais treinadores que usam essa classe também passarão a apresentar o novo nome. A Suite informa essa situação antes de confirmar a alteração.</p>
+<p>Trocar apenas a classe de um treinador não renomeia a classe escolhida. Os nomes também respeitam o espaço disponível na ROM para evitar textos maiores do que o jogo consegue armazenar.</p>
+
+<h5>Decap, Decap All e suas engrenagens</h5>
+<p>Os botões <strong>Decap</strong> e <strong>Decap All</strong> ajudam a corrigir nomes escritos inteiramente em letras maiúsculas, deixando-os com uma apresentação mais natural.</p>
+<p>O <strong>Decap</strong> atua sobre o treinador selecionado, enquanto <strong>Decap All</strong> permite aplicar esse tratamento a vários treinadores de uma só vez.</p>
+<p>Ao lado de cada botão há uma <strong>engrenagem de configuração</strong>. Ela permite escolher se a alteração deve atingir somente os nomes dos treinadores ou também os nomes de suas classes.</p>
+<p>Como os nomes de classes são compartilhados, vale conferir essa escolha antes de executar <strong>Decap All</strong>. A operação em massa não começa silenciosamente caso existam alterações pendentes na janela.</p>
+
+<h5>Aparência e Gender</h5>
+<p>O grupo <strong>Aparência</strong> mostra uma prévia do sprite do treinador. O campo numérico abaixo permite escolher outro <strong>Trainer Sprite</strong> já existente na ROM.</p>
+<p>Por exemplo, é possível atribuir a um treinador o gráfico de uma classe diferente, desde que o ID escolhido corresponda a um sprite válido para aquela ROM.</p>
+<p>A mesma área oferece as opções <strong>Male</strong> e <strong>Female</strong>, que representam a informação de gênero armazenada no registro do treinador.</p>
+<p>Essa opção permite selecionar gráficos existentes, mas <strong>não importa novos sprites nem cria novas imagens de treinadores</strong> por conta própria.</p>
+
+<h5>Battle Music e Battle Style</h5>
+<p>O grupo <strong>Batalha</strong> contém as opções relacionadas à apresentação e ao funcionamento do confronto.</p>
+<p><strong>Battle Music</strong> permite escolher o identificador de música associado ao treinador. A lista considera as músicas disponíveis na configuração daquela ROM.</p>
+<p><strong>Battle Style</strong> define se o treinador utilizará uma <strong>Single Battle</strong> ou uma <strong>Double Battle</strong>. Assim, o usuário pode ajustar o estilo de batalha previsto pelo jogo para esse encontro.</p>
+<p>Essas opções modificam informações já utilizadas pela ROM; elas não adicionam músicas ou sistemas de batalha que ainda não existam no projeto.</p>
+
+<h5>AI: comportamento do treinador durante a batalha</h5>
+<p>O campo <strong>AI</strong> reúne as opções que influenciam as decisões do treinador controlado pelo jogo.</p>
+<p>Ao clicar na <strong>engrenagem</strong> ao lado desse campo, é aberta uma janela com as opções de AI separadas, permitindo marcar ou desmarcar os comportamentos disponíveis. Cada opção apresenta uma descrição para ajudar a entender sua finalidade.</p>
+<p>É possível, por exemplo, trabalhar com as regras que o jogo utiliza para avaliar golpes e situações de batalha, conforme os comportamentos implementados na engine da ROM.</p>
+<p>O botão <strong>Aplicar</strong> leva as opções escolhidas de volta ao Trainer Editor. A gravação definitiva dessas alterações acontece ao utilizar <strong>Salvar Trainer</strong>.</p>
+<p><strong>Importante:</strong> marcar uma opção de AI não cria um novo comportamento. A ROM precisa possuir suporte para ele; opções desconhecidas ou personalizadas podem ter efeitos diferentes dependendo da ROM hack.</p>
+
+<h5>Price Money e Money Rate</h5>
+<p>O editor também mostra os campos <strong>Price Money</strong> e <strong>Money Rate</strong>, relacionados à recompensa em dinheiro recebida após vencer o treinador.</p>
+<p><strong>Price Money</strong> apresenta uma prévia calculada com base no nível dos Pokémon da equipe e na taxa de recompensa da classe.</p>
+<p><strong>Money Rate</strong> mostra essa taxa, que pertence à <strong>Trainer Class</strong> e pode ser compartilhada por diversos treinadores.</p>
+<p>Os dois campos são <strong>somente para consulta</strong> nessa janela. Eles não podem ser alterados diretamente por <strong>Salvar Trainer</strong>.</p>
+
+<h5>Battle Items e Custom Held Item</h5>
+<p>O grupo <strong>Itens</strong> contém quatro espaços para configurar os <strong>Battle Items</strong> que o treinador poderá utilizar em batalha, conforme as regras da ROM.</p>
+<p>É possível selecionar os itens em cada uma dessas posições e salvar a configuração com os demais dados do treinador.</p>
+<p>O grupo possui ainda a opção <strong>Custom Held Item</strong>. Apesar de ficar perto dos Battle Items, ela possui uma finalidade diferente: indica se os Pokémon da equipe utilizam a estrutura que permite guardar <strong>Held Items</strong> individuais.</p>
+<p>Em outras palavras, os <strong>Battle Items</strong> são itens associados ao treinador para o combate; os <strong>Held Items</strong> pertencem aos próprios Pokémon da equipe.</p>
+
+<h5>Data Party: equipe de Pokémon</h5>
+<p>A área <strong>Data Party</strong> reúne os Pokémon utilizados pelo treinador. Uma equipe pode conter até <strong>seis Pokémon</strong>.</p>
+<p>Ao selecionar um membro da equipe, é possível consultar ou modificar:</p>
+<ul>
+<li><strong>Specie:</strong> a espécie do Pokémon;</li>
+<li><strong>Lv.:</strong> o nível que ele terá na batalha;</li>
+<li><strong>Held Item:</strong> o item que ele carrega, quando a equipe utiliza itens individuais;</li>
+<li><strong>EV's:</strong> o campo numérico exibido com esse nome na interface;</li>
+<li><strong>Move 1 a Move 4:</strong> os golpes do Pokémon, quando a equipe utiliza golpes personalizados.</li>
+</ul>
+<p>O campo chamado <strong>EV's</strong> merece uma observação: apesar do nome apresentado na interface, ele corresponde a um <strong>valor interno usado para definir os IVs dos Pokémon de treinadores</strong>, não à distribuição convencional de EVs obtidos por treinamento.</p>
+<p>Quando <strong>Custom Moves</strong> está desativado, a ROM utiliza os golpes padrão previstos para a espécie e o nível do Pokémon. Ao ativar <strong>Custom Moves</strong> na configuração da equipe, passa a ser possível definir diretamente os quatro golpes.</p>
+<p>A janela também apresenta uma prévia do sprite do Pokémon selecionado e uma fileira com os membros da equipe, facilitando a visualização da ordem em que estão organizados.</p>
+
+<h5>Adicionar, remover, duplicar e reorganizar Pokémon</h5>
+<p>Abaixo da lista da Data Party ficam os comandos utilizados para administrar a equipe:</p>
+<ul>
+<li><strong>+</strong> adiciona um Pokémon, respeitando o limite de seis membros;</li>
+<li><strong>−</strong> remove o Pokémon selecionado;</li>
+<li><strong>Dup</strong> cria uma cópia de um membro já existente, quando há espaço;</li>
+<li><strong>↑</strong> move o Pokémon selecionado para uma posição anterior;</li>
+<li><strong>↓</strong> move o Pokémon para a posição seguinte.</li>
+</ul>
+<p>Essas alterações podem ser conferidas na própria janela antes de serem gravadas. A equipe só é atualizada na ROM depois que o usuário confirma o salvamento do treinador.</p>
+
+<h5>Data Offset, Editar e Carregar</h5>
+<p>O campo <strong>Data Offset</strong> mostra a região da ROM em que a equipe do treinador está armazenada. Esse campo é informativo, mas há dois botões relacionados a ele.</p>
+<p><strong>Editar</strong> abre uma janela para ajustar a quantidade de Pokémon, escolher se a equipe possui <strong>Custom Held Item</strong> e <strong>Custom Moves</strong> e decidir onde seus dados serão armazenados.</p>
+<p>Quando a nova equipe precisa de mais espaço, o usuário pode utilizar <strong>Buscar área livre</strong> para encontrar uma região disponível. O editor também pode aproveitar o espaço atual quando ele já for suficiente.</p>
+<p><strong>Carregar</strong> permite visualizar uma equipe armazenada em outro endereço da ROM e trazer seus Pokémon para a edição atual. A janela mostra uma prévia antes de aplicar a seleção.</p>
+<p>Carregar uma equipe de outro endereço <strong>não faz o treinador passar automaticamente a compartilhar aquele mesmo endereço</strong>. Os dados são copiados para a edição, reduzindo o risco de modificar sem querer a equipe de outro treinador.</p>
+<p>Quando é necessário mover a equipe para uma nova região, a Suite procura preservar os dados anteriores, pois eles ainda podem estar sendo utilizados em outros locais da ROM.</p>
+
+<h5>Preferências de Party/Repoint</h5>
+<p>A <strong>engrenagem</strong> que fica próxima aos botões de salvamento abre as preferências da equipe e de suas operações de repoint.</p>
+<p>Nessa janela, o usuário pode escolher se a Suite deverá <strong>buscar espaço livre automaticamente</strong> quando a equipe não couber no local atual e consultar onde a busca começa.</p>
+<p>Essa busca utiliza a configuração geral de <strong>Free Space</strong> da Suite, apresentada anteriormente neste changelog.</p>
+<p>Também há opções avançadas relacionadas à autorização para utilizar um endereço já ocupado e à exibição da confirmação antes de salvar. Essas opções devem ser utilizadas com cuidado, especialmente em ROM hacks que possuem dados compartilhados.</p>
+<p>Por segurança, os dados antigos de uma equipe movida são preservados, já que outro treinador pode continuar utilizando a mesma região.</p>
+
+<h5>Salvar Trainer e Recarregar</h5>
+<p>O botão <strong>Salvar Trainer</strong> grava as alterações pendentes do treinador e de sua equipe, verificando se os novos dados cabem nos campos e se não irão substituir acidentalmente informações importantes da ROM.</p>
+<p>O atalho <code>Ctrl+S</code> também pode ser utilizado para salvar. Dependendo das preferências escolhidas, a Suite mostra uma confirmação antes de gravar.</p>
+<p>O botão <strong>Recarregar</strong> permite ler novamente os dados do treinador na ROM. O atalho correspondente é <code>Ctrl+R</code>.</p>
+<p>Se houver mudanças ainda não salvas, a Suite oferece a oportunidade de <strong>Salvar, Descartar ou Cancelar</strong> antes de recarregar ou trocar de treinador.</p>
+
+<h5>Importar e Exportar</h5>
+<p>O botão <strong>Exportar</strong> permite guardar as configurações do treinador em um arquivo <strong>JSON</strong>, incluindo informações gerais e os Pokémon de sua equipe.</p>
+<p>O botão <strong>Importar</strong> permite trazer essas informações de volta, por exemplo, para reaproveitar a composição de uma equipe em outro treinador ou em outro projeto.</p>
+<p>Antes da importação, a Suite confere se os Pokémon, itens, golpes e classes mencionados no arquivo estão disponíveis na ROM carregada. Caso existam diferenças importantes entre a ROM de origem e a atual, apresenta um aviso.</p>
+<p>Os dados importados são preparados para o <strong>treinador atualmente selecionado</strong>. Eles não substituem automaticamente o ID desse treinador nem fazem sua equipe apontar para um endereço da ROM original do arquivo. O usuário pode revisar as alterações antes de utilizar <strong>Salvar Trainer</strong>.</p>
+
+<h5>Proteção das alterações</h5>
+<p>Além de avisar sobre modificações não salvas, o Trainer Editor procura proteger equipes compartilhadas e verificar os dados antes e depois de gravá-los.</p>
+<p>Se mais de um treinador utilizar a mesma equipe armazenada na ROM, a Suite pode escolher uma nova região para as alterações, evitando que a modificação de um treinador mude também os demais.</p>
+<p>Essas proteções ajudam a trabalhar com maior segurança, mas ainda é recomendado manter uma cópia de segurança da ROM antes de realizar mudanças grandes, sobretudo em projetos com tabelas e equipes expandidas.</p>
+
+
+<h4>Trade Editor</h4>
+<p>O <strong>Trade Editor</strong> permite personalizar as trocas de Pokémon realizadas com personagens do jogo, também conhecidos como <strong>NPCs</strong>. É possível escolher qual Pokémon o personagem pedirá ao jogador, qual Pokémon oferecerá em troca e diversos detalhes do Pokémon recebido.</p>
+<p>Além das trocas originais, o editor reconhece tabelas de trocas expandidas e oferece recursos para criar novas entradas, organizar a lista e experimentar combinações diferentes.</p>
+
+<h5>Lista de Trades e Offset atual</h5>
+<p>À esquerda da janela fica a lista das trocas disponíveis na ROM. Basta escolher uma entrada para visualizar suas informações e começar a editá-la.</p>
+<p>O campo <strong>Offset atual</strong> mostra a localização, dentro da ROM, dos dados da troca selecionada. Ele serve como referência para quem trabalha com endereços, mas não precisa ser alterado durante uma edição comum.</p>
+<p>Nas versões originais, a quantidade de trocas reconhecida pela Suite é diferente em cada jogo: <strong>4 em Emerald, 9 em FireRed e LeafGreen, e 3 em Ruby e Sapphire</strong>. ROM hacks podem utilizar quantidades maiores.</p>
+
+<h5>Trades Total: reconhecer trocas já existentes</h5>
+<p>O campo <strong>Trades Total</strong>, acompanhado do botão <strong>Aplicar</strong>, informa à Suite quantas trocas já estão presentes na tabela da ROM.</p>
+<p>Essa opção é especialmente útil quando uma ROM hack teve sua tabela de trocas ampliada manualmente ou por outra ferramenta. Ao informar a quantidade correta, a Suite passa a exibir essas entradas na lista.</p>
+<p><strong>Alterar Trades Total não cria trocas novas na ROM.</strong> Ele apenas ajusta a quantidade de registros que a Suite deve consultar. Informar um número maior do que o realmente existente pode fazer outros dados da ROM serem interpretados como trocas; por isso, o editor apresenta um aviso sobre essa configuração.</p>
+
+<h5>Expandir Trades: adicionar novas trocas</h5>
+<p>O botão <strong>Expandir Trades</strong> é diferente de Trades Total: ele realmente <strong>cria novos registros de troca</strong> na ROM.</p>
+<p>Ao clicar nele, o usuário informa a quantidade total desejada. A Suite tenta aproveitar o espaço disponível logo após a tabela atual. Se não houver espaço suficiente, ela procura outro local apropriado e move a tabela, ajustando as referências conhecidas necessárias para encontrá-la.</p>
+<p>As novas entradas recebem dados iniciais válidos, para que não sejam apresentadas como registros vazios ou informações sem sentido. A Suite também procura reservar a região adicionada para evitar que outra operação a utilize por engano.</p>
+<p><strong>Importante:</strong> criar um registro novo não faz surgir automaticamente um personagem oferecendo essa troca no mapa. Para utilizar uma nova entrada dentro do jogo, o autor da ROM hack ainda precisa configurar os scripts ou eventos dos NPCs que vão chamá-la.</p>
+
+<h5>Reorganizar a ordem das trocas</h5>
+<p>As setas <strong>▲</strong> e <strong>▼</strong>, ao lado da lista, permitem mover a troca selecionada uma posição para cima ou para baixo.</p>
+<p>Ao mover uma entrada, a Suite troca todos os dados daquela negociação, e não apenas o nome ou o Pokémon exibido na lista. Essa operação <strong>altera a tabela da ROM</strong> após a confirmação, diferentemente de modificar campos comuns antes de clicar em Salvar Trade.</p>
+<p>Na primeira utilização, o editor apresenta um aviso: os scripts dos NPCs podem utilizar o número da posição da troca para identificá-la. Portanto, depois de reorganizar a tabela, talvez seja necessário atualizar esses scripts para evitar que um personagem ofereça uma negociação diferente da esperada.</p>
+<p>É possível desativar esse aviso para as próximas reorganizações.</p>
+
+<h5>Pokémon solicitado e Pokémon recebido</h5>
+<p>O grupo <strong>Troca</strong> reúne os dois Pokémon envolvidos na negociação:</p>
+<ul>
+<li><strong>Pokémon solicitado:</strong> espécie que o NPC exige que o jogador entregue;</li>
+<li><strong>Pokémon recebido:</strong> espécie que o NPC oferece em troca.</li>
+</ul>
+<p>Cada lado apresenta uma prévia do Pokémon para ajudar a conferir visualmente a escolha.</p>
+<p>No lado do Pokémon recebido, também podem ser configurados o <strong>Nickname</strong>, o <strong>Held Item</strong> e a <strong>Ability</strong>. O Nickname é o apelido que o Pokémon terá ao ser recebido; o Held Item é o item que ele carregará.</p>
+<p>O campo <strong>Ability</strong> mostra as duas possibilidades da espécie, quando disponíveis, utilizando nomes conhecidos como referência. Ele trabalha com os dois espaços de Ability oferecidos pela estrutura original da troca. <strong>Selecionar uma Ability nessa lista não cria novas Abilities nem adiciona um terceiro espaço à estrutura original.</strong></p>
+<p>A troca normalmente usa o <strong>nível do Pokémon entregue pelo jogador</strong>. Por esse motivo, não existe um campo separado para escolher livremente o nível do Pokémon recebido nessa tabela original.</p>
+
+<h5>IVs do Pokémon recebido</h5>
+<p>O grupo <strong>IVs</strong> permite ajustar individualmente os seis valores que influenciam os atributos do Pokémon recebido:</p>
+<ul>
+<li>HP;</li>
+<li>Attack;</li>
+<li>Defense;</li>
+<li>Sp. Attack;</li>
+<li>Sp. Defense;</li>
+<li>Speed.</li>
+</ul>
+<p>Cada valor pode variar de <strong>0 a 31</strong>. Em termos simples, IVs mais altos geralmente favorecem os atributos correspondentes, respeitando as regras do jogo.</p>
+<p>Isso permite criar trocas com Pokémon de características diferentes, incluindo equipes com valores mais equilibrados ou Pokémon recebidos com IVs especialmente bons.</p>
+
+<h5>Hidden Power e sua engrenagem</h5>
+<p>Logo abaixo dos IVs, o editor mostra o <strong>Type de Hidden Power</strong> calculado para o Pokémon. A informação é atualizada conforme os IVs são alterados.</p>
+<p>Ao passar o mouse sobre o campo, também é possível consultar a <strong>Power</strong> calculada. O botão de <strong>engrenagem</strong> abre uma janela para encontrar combinações de IVs que produzam o Type desejado.</p>
+<p>Essa janela oferece três formas de procurar uma combinação:</p>
+<ul>
+<li><strong>Preservar os IVs atuais:</strong> tenta alterar o mínimo possível;</li>
+<li><strong>Preservar IVs + Power 70:</strong> busca uma combinação próxima à atual com a maior Power prevista pela terceira geração;</li>
+<li><strong>Maximizar IVs (30/31) + Power 70:</strong> prioriza IVs elevados junto com a Power desejada.</li>
+</ul>
+<p>O usuário pode comparar as combinações encontradas antes de clicar em <strong>Aplicar combinação</strong>. Essa ação modifica os valores mostrados no editor, mas <strong>não grava a ROM imediatamente</strong>: ainda é necessário clicar em <strong>Salvar Trade</strong>.</p>
+
+<h5>Original Trainer: nome, IDs e gênero</h5>
+<p>O grupo <strong>Original Trainer</strong> reúne os dados que identificam o treinador original do Pokémon recebido, também chamado de <strong>OT</strong>.</p>
+<ul>
+<li><strong>OT Name:</strong> nome do treinador original;</li>
+<li><strong>Trainer ID:</strong> número de identificação do treinador;</li>
+<li><strong>Secret ID:</strong> número complementar de identificação;</li>
+<li><strong>Gender:</strong> opção <strong>Male</strong> ou <strong>Female</strong> para o treinador original.</li>
+</ul>
+<p>Os campos <strong>OT Name</strong>, <strong>Trainer ID</strong> e <strong>Secret ID</strong> possuem botões <strong>Random</strong> independentes. Eles preenchem o campo correspondente com outro valor, caso o usuário queira criar dados diferentes sem digitá-los manualmente.</p>
+<p>Essas informações fazem parte do Pokémon recebido na troca. Alterá-las não modifica o nome nem os dados do próprio NPC no mapa.</p>
+
+<h5>Dados avançados: Personality, Contest, Sheen e Mail</h5>
+<p>O grupo <strong>Dados avançados</strong> permite personalizar outras características do Pokémon recebido.</p>
+<p><strong>Personality</strong> (também conhecido como PID) é um número interno utilizado pelo jogo para definir determinadas características do Pokémon. O campo é apresentado em hexadecimal para permitir uma configuração precisa quando necessário.</p>
+<p>Os campos <strong>Cool, Beauty, Cute, Smart e Tough</strong> correspondem às condições utilizadas nos <strong>Pokémon Contests</strong>. Assim, o Pokémon recebido pode ter valores de Contest previamente definidos.</p>
+<p><strong>Sheen</strong> é outro valor relacionado ao preparo do Pokémon para os Contests.</p>
+<p>Já <strong>Mail ID</strong> indica uma mensagem de Mail associada à troca, quando o Pokémon está segurando um item de Mail. A opção <strong>None (-1)</strong> significa que nenhuma mensagem foi escolhida.</p>
+<p>Como as ROMs originais possuem quantidades diferentes de mensagens de Mail, a Suite avisa antes de gravar um ID que esteja fora da faixa conhecida para o jogo. Valores personalizados só devem ser utilizados quando a ROM hack já possuir a estrutura necessária para eles.</p>
+
+<h5>Randomizar e configurações do randomizador</h5>
+<p>O botão <strong>Randomizar</strong> prepara uma combinação aleatória para a <strong>troca atualmente selecionada</strong>.</p>
+<p>Na engrenagem localizada abaixo do botão, o usuário decide quais informações podem ser alteradas. É possível habilitar ou desabilitar separadamente:</p>
+<ul>
+<li>Pokémon solicitado e Pokémon recebido;</li>
+<li>Nickname, Held Item e Ability;</li>
+<li>IVs;</li>
+<li>OT Name, Trainer ID, Secret ID e Gender;</li>
+<li>Personality;</li>
+<li>condições de Contest, Sheen e Mail ID.</li>
+</ul>
+<p>A janela oferece <strong>Marcar tudo</strong> e <strong>Desmarcar tudo</strong>, além de guardar as escolhas para as próximas utilizações.</p>
+<p>A randomização usa os Pokémon, itens e demais opções reconhecidos pela Suite na ROM carregada. No caso de <strong>Mail ID</strong>, evita escolher mensagens fora da tabela original conhecida.</p>
+<p><strong>Randomizar não salva a ROM automaticamente.</strong> O resultado aparece nos campos para que o usuário possa conferir, ajustar ou descartar antes de clicar em <strong>Salvar Trade</strong>.</p>
+<p>Os botões <strong>Random</strong> do grupo Original Trainer continuam funcionando individualmente e não dependem das opções marcadas nessa engrenagem.</p>
+
+<h5>Salvar Trade e Recarregar</h5>
+<p>O botão <strong>Salvar Trade</strong> grava os dados da troca selecionada na ROM. Ele também pode ser acionado com <code>Ctrl+S</code>.</p>
+<p>Já <strong>Recarregar</strong> (<code>Ctrl+R</code>) lê novamente os dados da entrada atual, permitindo desfazer modificações que ainda não foram gravadas.</p>
+<p>Se houver mudanças pendentes ao recarregar, mudar de entrada ou fechar o editor, a Suite oferece as opções <strong>Salvar, Descartar ou Cancelar</strong>. Dessa forma, as alterações não são perdidas sem aviso.</p>
+<p>Antes de salvar, a Suite confere se os dados originais não foram modificados por outro programa ou operação desde o carregamento. Ela também verifica o resultado da gravação para reduzir o risco de alterações inesperadas.</p>
+
+<h5>Ajuda integrada</h5>
+<p>O botão <strong>Ajuda</strong> abre uma explicação dos campos utilizados pelo Trade Editor, incluindo os números de identificação do OT, Personality, IVs, dados de Contest e Mail ID.</p>
+<p>É uma referência rápida para consultar enquanto a janela está aberta. Acessar essa ajuda não altera nenhuma informação na ROM.</p>
+
+<h5>Compatibilidade e limites</h5>
+<p>O Trade Editor reconhece as estruturas de trocas originais de <strong>Emerald, FireRed, LeafGreen, Ruby e Sapphire</strong>, em suas versões 1.0 / Rev 0, e pode trabalhar com tabelas expandidas corretamente configuradas.</p>
+<p>A expansão cria novos registros de negociação, mas <strong>não adiciona personagens, diálogos ou scripts de troca aos mapas</strong>. Essas partes continuam sendo responsabilidade de quem desenvolve a ROM hack.</p>
+<p>Para projetos muito modificados, vale conferir a quantidade de Trades, a localização da tabela e os scripts dos NPCs antes de fazer expansões ou reordenar entradas. Manter uma cópia de segurança da ROM também é recomendado.</p>
+
+
+<h4>Move Editor</h4>
+<p>O <strong>Move Editor</strong> permite consultar e modificar os golpes disponíveis na ROM. Por meio dele, o usuário pode alterar nomes, descrições e características como Power, Accuracy, PP, Type, prioridade e efeitos usados durante as batalhas.</p>
+<p>A janela é dividida em duas áreas principais. À esquerda ficam a lista de golpes, as opções de renomeação, importação e exportação, além de informações sobre os dados do golpe. À direita ficam os parâmetros de batalha, as Flags e a descrição.</p>
+
+<h5>Seleção e pesquisa de Moves</h5>
+<p>O campo de seleção apresenta os golpes reconhecidos pela ROM. O usuário pode abrir a lista ou digitar parte de um nome para encontrar rapidamente o Move desejado.</p>
+<p>O atalho <code>Ctrl+F</code> leva o foco diretamente à pesquisa. Depois de escolher um golpe, a Suite carrega suas informações nos campos da janela.</p>
+<p>O campo <strong>ID</strong> mostra o número que identifica o golpe dentro do jogo. Esse número serve para consulta e não é alterado pelo botão Renomear.</p>
+
+<h5>Total Moves</h5>
+<p><strong>Total Moves</strong> informa quantas entradas da tabela de golpes a Suite deve reconhecer, incluindo a entrada de ID 0. Nas ROMs originais suportadas, a configuração inicial é de <strong>355 entradas</strong>.</p>
+<p>Em uma ROM hack que já tenha uma tabela expandida, é possível informar uma quantidade maior, até o limite de <strong>5.000 entradas</strong> aceitas pelo editor.</p>
+<p>Essa opção é útil quando o projeto inclui golpes adicionais e o usuário deseja que eles apareçam na lista. A Suite verifica se consegue ler a quantidade informada antes de aceitar a mudança.</p>
+<p><strong>Aumentar Total Moves não cria golpes novos nem expande automaticamente as tabelas do jogo.</strong> O campo apenas informa quantas entradas já existentes devem ser consideradas pela ferramenta.</p>
+
+<h5>Nome, Renomear, Decap e Decap All</h5>
+<p>O campo abaixo da lista permite editar o nome do golpe selecionado. Após digitar o novo texto, o botão <strong>Renomear</strong> grava a alteração na ROM.</p>
+<p>Os nomes seguem o espaço disponível na tabela do jogo. A Suite verifica esse limite para impedir que um nome maior do que o permitido seja gravado de forma incorreta.</p>
+<p>O botão <strong>Decap</strong> transforma um nome escrito inteiramente em letras maiúsculas em uma apresentação mais natural. Por exemplo, <code>THUNDERBOLT</code> pode passar a ser exibido como <code>Thunderbolt</code>.</p>
+<p><strong>Decap All</strong> faz o mesmo com todos os nomes de golpes reconhecidos. Como essa opção realiza alterações em massa, a Suite solicita confirmação antes de gravá-las.</p>
+<p><strong>Renomear e Decap possuem gravação própria.</strong> Não é necessário clicar no botão Salvar dos parâmetros para aplicar essas mudanças.</p>
+
+<h5>Dados do Golpe: Effect, Power, Type e Accuracy</h5>
+<p>O grupo <strong>Dados do Golpe</strong> concentra os valores utilizados para configurar como um Move se comporta durante o combate.</p>
+<ul>
+<li><strong>Effect:</strong> identifica o tipo de efeito que o jogo executa quando o golpe é utilizado, como causar dano, aplicar uma condição ou executar outra ação prevista pela ROM;</li>
+<li><strong>Power:</strong> define a força-base utilizada por golpes que causam dano;</li>
+<li><strong>Type:</strong> determina a tipagem do golpe, como Fire, Water, Electric ou Psychic;</li>
+<li><strong>Accuracy:</strong> representa o valor de precisão do golpe, conforme as regras do jogo.</li>
+</ul>
+<p>As listas utilizam nomes conhecidos para facilitar a identificação de cada configuração. Se uma ROM hack já possuir um Type adicional, como Fairy ou Sound, a Suite pode mostrar o nome cadastrado anteriormente em <strong>Types customizados</strong>.</p>
+<p><strong>Escolher um novo Effect ou Type não adiciona por si só um efeito ou tipagem à ROM.</strong> A engine do jogo precisa já reconhecer o valor escolhido.</p>
+
+<h5>PP e EffectAcc</h5>
+<p><strong>PP</strong> define quantas vezes o golpe pode ser utilizado antes de precisar recuperar seus pontos de uso.</p>
+<p><strong>EffectAcc</strong> é um valor separado, associado à chance ou intensidade de determinados efeitos adicionais do golpe, dependendo do Effect e de como a ROM interpreta essa informação.</p>
+<p>Por exemplo, um golpe pode ter uma precisão própria para acertar o alvo e, separadamente, uma chance de provocar um efeito secundário. Alterar EffectAcc não significa, necessariamente, aumentar a precisão do golpe.</p>
+<p>Nem todos os Effects utilizam esse campo da mesma maneira. Em ROM hacks, o comportamento também pode depender de modificações feitas no sistema de batalha.</p>
+
+<h5>Target e Priority</h5>
+<p><strong>Target</strong> informa a quem o golpe pode ser direcionado, como um adversário selecionado ou outro conjunto de alvos permitido pelo jogo.</p>
+<p><strong>Priority</strong> representa a prioridade do golpe. Em termos simples, esse valor ajuda a definir quais movimentos podem agir antes de outros, sem depender somente da Speed dos Pokémon.</p>
+<p>Esses campos são úteis para personalizar o funcionamento de golpes existentes e de golpes adicionados por ROM hacks. As regras finais continuam dependendo do sistema de batalha presente na ROM.</p>
+
+<h5>Category: Physical, Special e Status</h5>
+<p>O campo <strong>Category</strong> permite selecionar valores como <strong>Physical, Special</strong> e <strong>Status</strong>.</p>
+<p>Existe, porém, uma diferença importante entre as ROMs originais da terceira geração e algumas ROM hacks modernas: <strong>nos jogos originais da Gen III, a divisão entre ataques físicos e especiais depende do Type do golpe</strong>, e não de uma categoria independente para cada Move.</p>
+<p>Em projetos que já implementaram uma divisão física/especial por golpe, o valor de Category pode ser utilizado pela engine modificada. <strong>Alterar Category na Suite não instala essa expansão e não garante, sozinho, que o jogo original passe a usar a nova categoria.</strong></p>
+
+<h5>Pad Byte 1 e Pad Byte 2</h5>
+<p>Os campos <strong>Pad Byte 1</strong> e <strong>Pad Byte 2</strong> representam valores adicionais armazenados na estrutura do Move.</p>
+<p>Nas ROMs originais, esses espaços podem não ter uma função útil para uma edição comum. Já uma ROM hack pode aproveitá-los para guardar informações próprias.</p>
+<p>Por isso, a recomendação é simples: <strong>se você não souber exatamente como sua ROM utiliza esses campos, mantenha os valores originais</strong>. A Suite permite consultá-los e editá-los, mas não pode determinar automaticamente o significado de toda modificação personalizada.</p>
+
+<h5>Flags: propriedades adicionais dos golpes</h5>
+<p>As <strong>Flags</strong> são opções marcadas por caixas de seleção. Elas indicam determinadas propriedades que o sistema de batalha pode consultar durante o uso do golpe.</p>
+<ul>
+<li><strong>Makes Contact:</strong> indica se o golpe faz contato físico com o alvo;</li>
+<li><strong>Is affected by Protect:</strong> informa se o golpe pode ser bloqueado por Protect, conforme as regras da ROM;</li>
+<li><strong>Is affected by Magic Coat:</strong> indica se o golpe pode interagir com Magic Coat;</li>
+<li><strong>Is affected by Snatch:</strong> controla sua interação com Snatch;</li>
+<li><strong>Is affected by Mirror Move:</strong> indica a compatibilidade com Mirror Move;</li>
+<li><strong>Is affected by King's Rock:</strong> marca a propriedade utilizada na interação com King's Rock;</li>
+<li><strong>High Critical Chance:</strong> representa a propriedade relacionada à maior chance de acerto crítico, quando a ROM oferece essa Flag.</li>
+</ul>
+<p><strong>High Critical Chance</strong> possui uma particularidade: a edição dessa Flag está disponível no perfil de <strong>Emerald</strong>. Em <strong>FireRed, LeafGreen, Ruby e Sapphire</strong>, a alta chance de crítico é tratada pelo Effect original do golpe, e a Suite preserva o valor dessa Flag em vez de aplicar a mesma alteração usada em Emerald.</p>
+<p>Marcar uma Flag ajusta a informação armazenada no golpe, mas a resposta final depende de como o sistema de batalha da ROM utiliza essa propriedade.</p>
+
+<h5>Anim. Offset e Repoint</h5>
+<p>O campo <strong>Anim. Offset</strong> mostra onde está localizada a animação associada ao golpe. Ao lado dele existe o botão <strong>Repoint</strong>.</p>
+<p>Esse recurso permite indicar outro endereço válido da ROM para que o golpe passe a utilizar uma animação já existente naquele local.</p>
+<p><strong>Repoint não cria uma nova animação nem importa gráficos automaticamente.</strong> Ele apenas altera a referência usada pelo golpe. É indicado principalmente para quem já conhece a localização dos dados de animação de sua ROM hack.</p>
+<p>Durante edições normais de Power, Type, PP e demais parâmetros, não é necessário modificar o Anim. Offset.</p>
+
+<h5>Descrição, Desc. Offset e Repoint</h5>
+<p>O campo de <strong>Descrição</strong> permite modificar o texto apresentado ao jogador quando ele consulta as informações de um golpe.</p>
+<p>Logo acima fica o <strong>Desc. Offset</strong>, que mostra onde esse texto está armazenado na ROM. O botão <strong>Repoint</strong> permite apontar manualmente para outra descrição já existente em um endereço válido.</p>
+<p>Abaixo da caixa de texto, um contador mostra a quantidade de caracteres digitados em relação à descrição original. Quando o novo texto precisa de mais espaço, o editor também sinaliza essa diferença.</p>
+<p>Se a descrição modificada não couber no espaço atual, a Suite pode procurar outra região livre, salvar o texto nesse novo local e atualizar sua referência. Antes disso, ela solicita confirmação.</p>
+<p>Para escrever uma descrição maior, normalmente basta clicar no <strong>Salvar</strong> que fica ao lado do contador, sem preencher manualmente um Offset.</p>
+<p>A entrada de <strong>ID 0</strong> é especial e sua descrição não é editável pelo Move Editor.</p>
+
+<h5>Dados Hex: conferindo as alterações</h5>
+<p>A área <strong>Dados Hex</strong> apresenta os 12 bytes que representam os parâmetros do golpe. Cada valor aparece com uma cor, e a legenda identifica a qual campo ele pertence.</p>
+<p>Essa visualização é atualizada enquanto o usuário altera os parâmetros, permitindo conferir como os valores ficariam na ROM <strong>antes de clicar em Salvar</strong>.</p>
+<p>Os números podem ser selecionados e copiados para consulta em um editor hexadecimal, como o HxD. O painel é apenas informativo: <strong>não é necessário saber hexadecimal para utilizar o Move Editor</strong>, nem é possível editar os bytes diretamente por essa visualização.</p>
+
+<h5>Salvar os parâmetros do Move</h5>
+<p>O botão <strong>Salvar</strong> da área esquerda grava os parâmetros de batalha, como Effect, Power, Type, Accuracy, PP, Target, Priority, Category e Flags.</p>
+<p>É importante distinguir os comandos: <strong>Renomear</strong> grava o nome; <strong>Salvar</strong> da área esquerda grava os dados do golpe; o <strong>Salvar</strong> abaixo da descrição grava o texto; e os botões <strong>Repoint</strong> mudam referências específicas.</p>
+<p>Essa separação permite modificar apenas a parte desejada, sem gravar automaticamente todos os campos ao mesmo tempo.</p>
+
+<h5>Import Single, Import All, Export Single e Export All</h5>
+<p>O Move Editor possui quatro botões para reutilizar configurações:</p>
+<ul>
+<li><strong>Export Single:</strong> exporta o golpe selecionado;</li>
+<li><strong>Export All:</strong> exporta todos os golpes reconhecidos na ROM;</li>
+<li><strong>Import Single:</strong> importa os dados de um golpe;</li>
+<li><strong>Import All:</strong> importa vários golpes de uma vez.</li>
+</ul>
+<p>As exportações podem ser feitas em <strong>JSON</strong>, indicado para utilizar os dados novamente na Suite, ou <strong>CSV</strong>, útil para consultar as informações em uma planilha. <strong>A importação utiliza JSON; o CSV é somente para consulta e exportação.</strong></p>
+<p>Esses arquivos podem guardar informações como nomes, descrições e parâmetros de batalha. Também incluem dados de identificação que ajudam a conferir de onde vieram as informações.</p>
+<p>Se o ID de um golpe importado for diferente do selecionado, a Suite pergunta onde aplicar os dados. Nas importações, apresenta uma prévia do que será alterado. A opção de importação em massa também permite solicitar um backup antes da gravação.</p>
+<p>Importar um golpe <strong>não instala efeitos inéditos na engine</strong>. Os valores importados precisam ser compatíveis com as estruturas e os recursos da ROM de destino.</p>
+
+<h5>Alterações pendentes e segurança</h5>
+<p>Se o usuário alterar campos e tentar selecionar outro golpe ou fechar a janela sem salvar, a Suite avisa sobre as mudanças pendentes e permite revisá-las ou descartá-las.</p>
+<p>Como os campos possuem botões de gravação independentes, o aviso também ajuda a identificar qual parte ainda precisa ser salva. A Suite verifica nomes, endereços e dados antes de aplicar mudanças para reduzir o risco de gravações incorretas.</p>
+<p>Em ROM hacks com tabelas expandidas ou funções personalizadas, é recomendado conferir a configuração dos Offsets e manter uma cópia de segurança antes de grandes alterações.</p>
+
+
+<h4 id="pokemon-editor">Pokémon Editor</h4>
+<p>O <strong>Pokémon Editor</strong> é uma das partes mais completas da Suite Binária. Ele reúne diferentes ferramentas para personalizar as espécies de Pokémon presentes na ROM: gráficos, atributos, evoluções, golpes aprendidos, Egg Moves e informações exibidas na Pokédex.</p>
+<p>Em vez de apresentar todas essas informações em uma única tela, a Suite organiza o editor em <strong>seis abas</strong>. Assim, o usuário pode trabalhar em uma área de cada vez, sem precisar aprender todas as opções antes de começar.</p>
+<nav class="changelog-toc" aria-label="Partes do Pokémon Editor">
+  <strong>Conteúdo do Pokémon Editor</strong>
+  <a href="#pokemon-geral">Interface e comandos gerais</a>
+  <a href="#pokemon-sprites">Sprites</a>
+  <a href="#pokemon-base-stats">Base Stats</a>
+  <a href="#pokemon-evolutions">Evolutions</a>
+  <a href="#pokemon-learnsets">Learnsets</a>
+  <a href="#pokemon-egg-moves">Egg Moves</a>
+  <a href="#pokemon-pokedex">Pokédex</a>
+  <a href="#pokemon-pokeapi">Integração PokéAPI</a>
+  <a href="#pokemon-seguranca">Salvamento e cuidados</a>
+</nav>
+
+<h5 id="pokemon-geral">Interface e comandos gerais</h5>
+<p>À esquerda da janela fica o painel <strong>Seleção e Ações</strong>, compartilhado por todas as abas. É nele que o usuário escolhe o Pokémon que deseja editar, altera seu nome e encontra os principais comandos de importação, exportação e salvamento.</p>
+<p>Na parte direita ficam as abas <strong>Sprites, Base Stats, Evolutions, Learnsets, Egg Moves e Pokédex</strong>. Ao trocar de aba, o Pokémon selecionado continua sendo o mesmo, mas os campos exibidos passam a corresponder à nova área.</p>
+
+<h6>Total Pokémon: quantidade de entradas reconhecidas</h6>
+<p>O campo <strong>Total Pokémon</strong> informa quantas entradas da tabela de espécies a Suite deve apresentar, incluindo o registro de <strong>ID 0</strong>. Nas ROMs originais reconhecidas pelo editor, o total padrão é de <strong>412 entradas</strong>, incluindo posições reservadas que não correspondem a espécies comuns.</p>
+<p>Em uma ROM hack expandida, esse número pode ser aumentado para acompanhar a quantidade de Pokémon que já foi implementada no projeto.</p>
+<p><strong>Alterar Total Pokémon não cria espécies novas nem expande automaticamente todas as tabelas da ROM.</strong> O usuário precisa ter preparado as estruturas necessárias previamente. Informar uma quantidade incorreta pode fazer o editor tentar interpretar outros dados como se fossem Pokémon.</p>
+
+<h6>Lista, pesquisa e navegação</h6>
+<p>A lista principal apresenta o ID e o nome de cada Pokémon reconhecido. Basta selecionar uma entrada para carregar seus dados nas abas.</p>
+<p>O campo <strong>Buscar</strong> permite localizar uma espécie por parte do nome, e o atalho <code>Ctrl+F</code> facilita o acesso à pesquisa. Também existe uma caixa de seleção compacta ao lado de Total Pokémon que permite navegar rapidamente entre as espécies, inclusive usando a roda do mouse quando o cursor está sobre ela.</p>
+<p>O atalho <strong>Ctrl esquerdo + Tab</strong> alterna entre as abas do Pokémon Editor sem precisar clicar em cada uma com o mouse.</p>
+
+<h6>Renomear, Decap e Decap All</h6>
+<p>Depois de selecionar um Pokémon, seu nome aparece em um campo editável. O botão <strong>Renomear</strong> grava o novo nome na ROM, respeitando o espaço disponível na tabela.</p>
+<p>O botão <strong>Decap</strong> ajuda a transformar nomes escritos totalmente em maiúsculas em uma apresentação mais natural. Por exemplo, <code>BULBASAUR</code> pode passar a aparecer como <code>Bulbasaur</code>.</p>
+<p><strong>Decap All</strong> aplica o mesmo tratamento aos nomes de várias espécies, após a confirmação do usuário. Esses comandos alteram nomes; eles não mudam o ID nem reorganizam a tabela de Pokémon.</p>
+
+<h6>Import, Export e Salvar: comandos que dependem da aba</h6>
+<p>Os botões <strong>Import</strong> e <strong>Export</strong> trabalham com a <strong>aba que está aberta naquele momento</strong>. Por exemplo, quando Base Stats está selecionada, a exportação reúne dados de Base Stats; quando Evolutions está selecionada, reúne as evoluções daquele Pokémon.</p>
+<p>Os arquivos utilizados são <strong>JSON</strong>, apropriados para guardar informações que poderão ser utilizadas novamente na Suite. Em geral, a importação apresenta os valores como alterações a revisar antes do salvamento.</p>
+<p>Na aba <strong>Sprites</strong>, esses botões gerais cuidam das <strong>referências e endereços gráficos</strong>, e não dos desenhos em si. Para importar ou exportar imagens PNG, devem ser utilizados os botões próprios dos painéis de gráficos.</p>
+<p>O botão <strong>Salvar</strong>, na coluna esquerda, também acompanha a aba ativa, assim como o atalho <code>Ctrl+S</code>. Ele <strong>não significa “salvar automaticamente tudo o que está aberto em todas as abas”</strong>. Cada aba possui seu próprio conjunto de alterações e algumas ações gráficas têm botões de gravação específicos.</p>
+
+<h6>Alterações pendentes</h6>
+<p>Quando um campo foi alterado mas ainda não foi salvo, a Suite sinaliza a existência de mudanças pendentes. Antes de trocar de Pokémon, descartar um rascunho ou fechar o editor, ela procura oferecer a possibilidade de salvar, descartar ou cancelar a operação.</p>
+<p>Isso permite, por exemplo, trabalhar em Base Stats sem apagar acidentalmente um texto que ainda esteja sendo editado na Pokédex.</p>
+
+<h5 id="pokemon-sprites">Aba Sprites: gráficos e aparência dos Pokémon</h5>
+<p>A aba <strong>Sprites</strong> permite visualizar e modificar os gráficos usados para representar cada Pokémon dentro do jogo. Ela inclui a aparência vista de frente e de costas, as versões com cores normais e Shiny, os ícones, os Footprints e a posição dos Pokémon durante uma batalha.</p>
+<p>Boa parte da aba apresenta uma <strong>prévia visual</strong>, para que o usuário confira como os gráficos estão aparecendo antes de continuar.</p>
+
+<h6>Main Sprites: Front Sprite, Back Sprite e paletas</h6>
+<p>O painel <strong>Main Sprites</strong> apresenta as imagens principais do Pokémon:</p>
+<ul>
+<li><strong>Front Sprite:</strong> aparência do Pokémon quando ele aparece como adversário;</li>
+<li><strong>Back Sprite:</strong> aparência vista por trás, normalmente utilizada quando o Pokémon pertence ao jogador;</li>
+<li><strong>Normal Pal:</strong> conjunto de cores da aparência comum;</li>
+<li><strong>Shiny Pal:</strong> conjunto de cores da versão Shiny.</li>
+</ul>
+<p>Ao lado desses campos aparecem os quatro previews correspondentes, combinando os gráficos de frente e de costas com as paletas normal e Shiny.</p>
+<p>Os valores mostrados nos campos são <strong>Offsets</strong>, isto é, endereços dentro da ROM que indicam onde os gráficos e as cores estão armazenados.</p>
+
+<h6>Import Sprite e Export Sprite</h6>
+<p><strong>Export Sprite</strong> cria uma imagem PNG reunindo as aparências de frente e de costas, normais e Shiny. O arquivo pode ser editado em um programa de imagens e depois reutilizado na Suite.</p>
+<p>A folha exportada normalmente possui <strong>256 × 64 pixels</strong>: quatro quadros de 64 × 64 pixels, organizados em sequência. Quando o Pokémon possui uma segunda linha de animação compatível, a imagem pode ter <strong>256 × 128 pixels</strong>.</p>
+<p>O botão <strong>Import Sprite</strong> aceita esse mesmo formato de folha. A Suite prepara os gráficos e as paletas para o padrão utilizado pelo jogo, confere se podem ser armazenados e, quando necessário, procura outro espaço disponível na ROM.</p>
+<p>Se o gráfico importado já existir em outra região, a Suite pode reaproveitá-lo, em vez de gravar uma cópia desnecessária. Também procura proteger imagens e paletas compartilhadas por outros Pokémon.</p>
+<p><strong>Import Sprite realiza uma operação própria de gravação.</strong> Portanto, não deve ser confundido com o botão Import da coluna esquerda, que importa somente referências gráficas.</p>
+
+<h6>Repoint de sprites e paletas</h6>
+<p>O botão <strong>Repoint</strong> do painel Main Sprites permite indicar outros endereços para os gráficos e paletas do Pokémon. É útil quando o usuário já possui os dados gráficos em outra região da ROM e deseja aproveitá-los.</p>
+<p>Antes de aceitar a mudança, a Suite verifica se os endereços informados realmente contêm dados que podem ser utilizados como gráficos e paletas.</p>
+<p><strong>Repoint não cria nem desenha uma nova sprite.</strong> Ele modifica a referência para um gráfico já existente. Para substituir o desenho a partir de um PNG, use <strong>Import Sprite</strong>.</p>
+
+<h6>Animation (Emerald)</h6>
+<p>Em <strong>Pokémon Emerald</strong>, a aba também apresenta o painel <strong>Animation (Emerald)</strong>, com uma prévia dos quadros animados da espécie. O botão <strong>Shiny</strong> permite conferir como esses quadros aparecem com a paleta Shiny, sem alterar os gráficos principais.</p>
+<p>O painel contém um endereço próprio e um botão <strong>Repoint</strong> para utilizar dados animados já presentes em outra região válida da ROM.</p>
+<p>Também é possível ajustar <strong>Front Anim</strong>, <strong>Back Anim</strong> e <strong>Anim Delay</strong>, valores relacionados à apresentação das animações, e gravá-los pelo botão <strong>Salvar</strong> do próprio painel.</p>
+<p>Algumas ROM hacks de Emerald reaproveitam a tabela animada como fonte do Front Sprite. A Suite reconhece situações conhecidas desse tipo ao carregar os gráficos.</p>
+<p><strong>Compatibilidade:</strong> esse painel é específico de Emerald. Ele não fica disponível da mesma maneira em FireRed, LeafGreen, Ruby e Sapphire.</p>
+
+<h6>Icon: imagem pequena do Pokémon</h6>
+<p>O painel <strong>Icon</strong> trata da imagem pequena utilizada pelo jogo em interfaces como o menu da equipe Pokémon.</p>
+<p>Ele mostra uma prévia do ícone e permite escolher visualmente entre <strong>Pal 0, Pal 1 e Pal 2</strong>. Alterar essa seleção apenas para conferir as cores <strong>não grava imediatamente outra paleta na ROM</strong>.</p>
+<p><strong>Exportar</strong> salva o ícone em PNG de <strong>32 × 64 pixels</strong>, contendo dois quadros de 32 × 32, um acima do outro. <strong>Importar</strong> utiliza uma imagem nesse formato para substituir o gráfico, respeitando as paletas disponíveis.</p>
+<p>O botão <strong>Repoint</strong> permite usar outro ícone já existente em um endereço válido. Quando a importação precisa de uma das outras paletas para representar corretamente a imagem, a Suite pode ajustar essa referência junto com o gráfico.</p>
+
+<h6>Footprint: pegada do Pokémon</h6>
+<p><strong>Footprint</strong> é o pequeno desenho da pegada associado à espécie. Ele aparece em tamanho reduzido na prévia da aba.</p>
+<p>O botão <strong>Exportar</strong> salva esse desenho em um PNG de <strong>16 × 16 pixels</strong>. O botão <strong>Importar</strong> permite utilizar outra imagem compatível, enquanto <strong>Repoint</strong> aponta para uma pegada já armazenada na ROM.</p>
+<p>Como esse desenho tem um formato mais simples do que uma sprite de batalha, convém manter a imagem nas dimensões corretas e com um desenho bem definido.</p>
+
+<h6>Battle Sprite Position: posição durante a batalha</h6>
+<p>O painel <strong>Battle Sprite Position</strong> permite ajustar a posição visual dos Pokémon quando aparecem em combate. A prévia mostra as sprites sobre uma representação da tela de batalha.</p>
+<ul>
+<li><strong>Player Y:</strong> ajusta a altura do Pokémon visto por trás, no lado do jogador;</li>
+<li><strong>Enemy Y:</strong> ajusta a posição vertical do Pokémon adversário;</li>
+<li><strong>Enemy Altitude:</strong> indica uma elevação adicional, útil para Pokémon que aparecem voando ou flutuando.</li>
+</ul>
+<p>O botão <strong>Auto Position</strong> calcula uma sugestão de alinhamento com base nos pixels visíveis dos gráficos. Ele modifica <strong>Player Y</strong> e <strong>Enemy Y</strong> apenas na prévia, preservando Enemy Altitude.</p>
+<p>Como alguns sprites especiais precisam de ajustes próprios, o resultado pode ser corrigido manualmente antes de gravar. O botão <strong>Salvar</strong> desse painel confirma as posições na ROM.</p>
+<p><strong>Auto Position não salva automaticamente</strong>: ele é uma ferramenta de auxílio para encontrar um alinhamento inicial.</p>
+
+<h6>Cuidados com gráficos compartilhados</h6>
+<p>Em algumas ROM hacks, dois ou mais Pokémon podem compartilhar o mesmo gráfico ou paleta. A Suite procura identificar essas situações ao importar e reapontar imagens, evitando substituir dados que ainda estejam sendo utilizados por outra espécie.</p>
+<p>Quando precisa de mais espaço, utiliza as configurações gerais de <strong>Free Space</strong>. É recomendável conferir as prévias depois de importar, principalmente em ROMs expandidas ou com gráficos personalizados.</p>
+
+<h5 id="pokemon-base-stats">Aba Base Stats: atributos e características da espécie</h5>
+<p>A aba <strong>Base Stats</strong> reúne os principais valores que caracterizam uma espécie. É nela que o usuário ajusta seus atributos-base, Types, Abilities, itens que pode carregar e informações como gênero, reprodução, experiência e felicidade.</p>
+<p>Essas configurações pertencem à <strong>espécie</strong>. Alterar os Base Stats de Bulbasaur, por exemplo, modifica os valores usados pelo jogo para representar Bulbasaur, não apenas um Pokémon individual de um treinador.</p>
+
+<h6>Stats: atributos-base e BST</h6>
+<p>O grupo <strong>Stats</strong> contém os seis atributos-base:</p>
+<ul>
+<li><strong>HP:</strong> pontos de vida;</li>
+<li><strong>Attack:</strong> força dos ataques físicos;</li>
+<li><strong>Defense:</strong> resistência a ataques físicos;</li>
+<li><strong>Sp. Attack:</strong> força dos ataques especiais;</li>
+<li><strong>Sp. Defense:</strong> resistência a ataques especiais;</li>
+<li><strong>Speed:</strong> velocidade utilizada pelo sistema de batalha.</li>
+</ul>
+<p>O campo <strong>BST</strong> mostra automaticamente a soma dos seis atributos. É um indicador para comparar o total de Stats de diferentes Pokémon, mas <strong>não é um sétimo atributo editável</strong>.</p>
+<p>Os valores-base podem ser ajustados individualmente, respeitando o intervalo aceito pelo registro da espécie.</p>
+
+<h6>Catch Rate, Base Exp e Run Rate</h6>
+<p><strong>Catch Rate</strong> é o valor usado pelo jogo nas regras de captura. Em termos gerais, influencia a facilidade de capturar aquela espécie, embora outros fatores também participem do cálculo.</p>
+<p><strong>Base Exp</strong> informa a experiência-base associada ao Pokémon e utilizada nas regras de recompensa de experiência.</p>
+<p><strong>Run Rate</strong> é outro valor interno da espécie, relacionado a comportamentos específicos previstos pelo jogo. Nem todas as ROM hacks utilizam esse campo da mesma maneira.</p>
+
+<h6>Types: Type 1, Type 2 e Types customizados</h6>
+<p>Os campos <strong>Type 1</strong> e <strong>Type 2</strong> definem as tipagens da espécie. Um Pokémon pode ter duas tipagens diferentes ou repetir a mesma quando deve ser tratado como possuindo apenas uma.</p>
+<p>As listas utilizam os nomes em inglês, como <strong>Grass, Poison, Fire, Water, Electric</strong> e <strong>Psychic</strong>.</p>
+<p>Se a ROM hack já utiliza Types adicionais, a Suite também pode apresentar os nomes cadastrados em <strong>Configurações → Types customizados</strong>.</p>
+<p><strong>Selecionar Fairy, Sound ou outro Type extra não instala esse Type na engine.</strong> A ROM precisa já possuir o suporte correspondente para que ele funcione no jogo.</p>
+
+<h6>Held Items e Abilities</h6>
+<p>O grupo <strong>Held Items</strong> apresenta dois campos de itens associados à espécie, permitindo escolher itens já reconhecidos pela tabela da ROM. Quando disponível, a interface também exibe uma pequena prévia do ícone do item.</p>
+<p>No grupo <strong>Abilities</strong>, os campos <strong>Ability 1</strong> e <strong>Ability 2</strong> permitem escolher as duas opções armazenadas na estrutura original de Base Stats.</p>
+<p>Os nomes mostrados são atualizados a partir dos dados reconhecidos pelos respectivos Item Editor e Ability Editor. Caso a ROM utilize valores personalizados ainda sem nome, a Suite procura preservar seus IDs em vez de substituí-los sem necessidade.</p>
+<p><strong>Hidden Ability não é um terceiro campo padrão dessa estrutura original.</strong> Projetos que implementaram Hidden Abilities precisam respeitar a forma como sua própria engine armazena essa informação.</p>
+
+<h6>EV Yield: recompensa de EVs</h6>
+<p>O grupo <strong>EVs</strong> determina quais pontos de esforço são concedidos ao derrotar um Pokémon daquela espécie. Esses valores não representam os EVs que um Pokémon específico já possui; representam a <strong>recompensa concedida ao adversário</strong>.</p>
+<p>A Suite apresenta combinações permitidas pela estrutura da ROM para facilitar a escolha, incluindo os atributos físicos e especiais.</p>
+
+<h6>Egg Groups e Growth Rate</h6>
+<p><strong>Egg Group 1</strong> e <strong>Egg Group 2</strong> indicam os grupos de reprodução associados à espécie, conforme as regras de breeding do jogo.</p>
+<p><strong>Growth Rate</strong> determina a curva de experiência utilizada para subir de nível. A janela também exibe uma referência de experiência acumulada correspondente ao crescimento escolhido, facilitando a comparação entre as opções.</p>
+
+<h6>Gender Ratio, Steps to Hatch e Base Happiness</h6>
+<p>Esses três grupos possuem as opções <strong>Standard</strong> e <strong>Custom</strong>:</p>
+<ul>
+<li><strong>Gender Ratio:</strong> proporção de machos e fêmeas da espécie, incluindo situações especiais como espécies sem gênero;</li>
+<li><strong>Steps to Hatch:</strong> informação utilizada para definir quanto tempo um Egg leva para chocar;</li>
+<li><strong>Base Happiness:</strong> felicidade inicial normalmente associada ao Pokémon.</li>
+</ul>
+<p>O modo <strong>Standard</strong> oferece valores conhecidos do jogo com nomes mais fáceis de entender. Já <strong>Custom</strong> permite informar diretamente um valor próprio, útil quando a ROM hack precisa de uma configuração diferente das opções comuns.</p>
+
+<h6>Filler Bytes: campos adicionais</h6>
+<p><strong>Filler Bytes</strong> apresenta dois pequenos valores extras existentes no registro de Base Stats. Eles aparecem em hexadecimal, normalmente entre <code>00</code> e <code>FF</code>.</p>
+<p>Na ROM original esses espaços podem não representar uma configuração comum ao jogador, mas algumas ROM hacks podem utilizá-los para guardar dados personalizados.</p>
+<p><strong>Se você não souber como seu projeto utiliza esses campos, mantenha os valores originais.</strong> Alterá-los sem conhecer seu significado pode interferir em modificações feitas na engine.</p>
+
+<h6>Salvar e importar Base Stats</h6>
+<p>As alterações dessa aba são gravadas pelo botão <strong>Salvar</strong> da coluna esquerda ou pelo atalho <code>Ctrl+S</code>. O salvamento atua nos dados de Base Stats da espécie selecionada, sem exigir que as outras abas sejam salvas ao mesmo tempo.</p>
+<p>Os botões gerais <strong>Import</strong> e <strong>Export</strong>, quando usados nesta aba, trabalham apenas com os campos de Base Stats. O arquivo JSON exportado pode guardar inclusive valores ainda em edição; ao importar, a Suite coloca os dados para revisão antes do salvamento.</p>
+<p>Se o JSON pertence a outro Pokémon, a ferramenta pede confirmação antes de aplicar os valores à espécie selecionada.</p>
+<p>A informação de <strong>Dex Color</strong> pertence à aba Pokédex e não é alterada por um salvamento comum de Base Stats.</p>
+
+
+<h5 id="pokemon-evolutions">Aba Evolutions: condições e resultados das evoluções</h5>
+<p>A aba <strong>Evolutions</strong> permite definir <strong>quando e para qual espécie um Pokémon evolui</strong>. Ela atende tanto às evoluções tradicionais da terceira geração quanto a métodos adicionais que uma ROM hack já tenha implementado.</p>
+<p>Na parte esquerda fica a lista de evoluções do Pokémon selecionado. Ao escolher uma entrada, os campos da direita mostram a condição e o Pokémon de destino correspondentes.</p>
+
+<h6>Evolução 1, 2, 3, 4 e 5</h6>
+<p>O editor trabalha com até <strong>cinco posições de evolução por espécie</strong>, de acordo com a estrutura configurada para a ROM. As posições disponíveis podem ser percorridas pela lista ou pelo seletor compacto logo acima dela.</p>
+<p>É possível configurar caminhos diferentes para a mesma espécie. Por exemplo, um Pokémon pode evoluir para espécies distintas dependendo de usar um item, alcançar determinado nível ou atender a outra condição suportada pelo jogo.</p>
+<p>A quantidade de posições apresentada depende da configuração <strong>EvolutionPerPKMN</strong>. Reduzir essa quantidade <strong>não deve ser confundido com apagar automaticamente os registros que ficaram ocultos</strong>: a Suite procura preservar os dados que não estão sendo editados.</p>
+
+<h6>Condição: método de evolução</h6>
+<p>O campo <strong>Condição</strong> escolhe a regra que precisa ser atendida para a evolução ocorrer. Entre os métodos conhecidos da terceira geração estão:</p>
+<ul>
+<li>evoluir ao atingir um <strong>nível</strong> específico;</li>
+<li>evoluir por <strong>Happiness</strong>, inclusive condições de dia ou noite quando suportadas;</li>
+<li>evoluir durante uma <strong>Trade</strong>, com ou sem um item;</li>
+<li>evoluir ao utilizar determinado <strong>Item</strong>;</li>
+<li>evoluir conforme a comparação entre <strong>Attack e Defense</strong>;</li>
+<li>regras especiais de evolução relacionadas a <strong>Personality</strong>, criação de Pokémon adicional e <strong>Beauty</strong>, conforme o jogo.</li>
+</ul>
+<p>Ao selecionar um método, os campos disponíveis são ajustados para facilitar o preenchimento da informação que aquele tipo de evolução precisa.</p>
+
+<h6>Dados: Nível, Item e Pokémon de destino</h6>
+<p>O painel <strong>Dados</strong> reúne as informações utilizadas pela condição selecionada.</p>
+<p>O campo <strong>Nível</strong> é empregado em evoluções por nível. Quando a regra depende de um item, é possível escolher o item correspondente entre os reconhecidos na ROM.</p>
+<p>O campo <strong>Evoluí para</strong> determina qual espécie será recebida depois da evolução. Como exemplo, uma evolução por nível pode ser configurada para transformar Bulbasaur em Ivysaur ao atingir o nível 16.</p>
+<p>Os nomes de Pokémon e Items são apresentados para facilitar a escolha, mas a Suite preserva valores personalizados já existentes quando ainda não há uma identificação correspondente na lista.</p>
+
+<h6>Banco, Golpe, Mapa, Local e Valor</h6>
+<p>A aba também apresenta campos como <strong>Banco</strong>, <strong>Golpe</strong>, <strong>Mapa</strong>, <strong>Local</strong> e <strong>Valor</strong>. Eles são especialmente importantes em ROM hacks com métodos evolutivos personalizados.</p>
+<p><strong>Local</strong> pode mostrar nomes de localidades reconhecidos na própria ROM, facilitando a identificação de uma região do jogo em vez de obrigar o usuário a decorar apenas um número.</p>
+<p>Esses campos <strong>não criam automaticamente uma evolução por localidade, golpe ou mapa</strong>. Para que sejam utilizados de verdade, é necessário que um método da engine reconheça a condição e que exista um mapeamento válido dos dados.</p>
+<p>Quando a Suite não conhece o significado de determinado método, <strong>Valor</strong> pode ser usado para consultar ou editar seu número interno sem inventar uma função que não existe.</p>
+
+<h6>Filler u16 e botão de ajuda</h6>
+<p>O campo <strong>Filler u16</strong> representa dois bytes adicionais presentes em determinados formatos de evolução. Na maioria das estruturas originais, esse espaço é reservado e normalmente aparece como zero.</p>
+<p>Algumas ROM hacks podem utilizá-lo para guardar outra condição. O botão <strong>?</strong> ao lado do campo oferece uma explicação rápida.</p>
+<p>Em estruturas antigas que não possuem esse espaço, o campo fica indisponível. <strong>Se sua ROM não utiliza esse valor para nada específico, o recomendado é deixá-lo como está.</strong></p>
+
+<h6>Engrenagem: métodos evolutivos customizados</h6>
+<p>A engrenagem próxima a Filler u16 abre uma janela para <strong>cadastrar e gerenciar nomes e configurações de métodos evolutivos personalizados</strong>.</p>
+<p>Nela, o usuário pode criar um mapeamento com <strong>Nome</strong>, <strong>Method ID</strong>, uso do campo <strong>Evoluí para</strong> e a finalidade dos campos <strong>Argumento</strong> e <strong>Filler u16</strong>. Entre as possibilidades reconhecidas estão Item, Nível, Golpe, espécie exigida, Local, Banco, Mapa e valores próprios.</p>
+<p>Por exemplo, se uma ROM hack já implementou uma evolução que exige determinado item, o mapeamento pode informar à Suite em qual campo o ID desse item será armazenado. Assim, o usuário passa a trabalhar com um seletor compreensível, em vez de decorar o número usado na ROM.</p>
+<p>Também é possível criar, salvar ou excluir mapeamentos, e há sugestões de nomes para alguns métodos conhecidos.</p>
+<p><strong>Essa janela não programa um novo método de evolução na engine.</strong> Ela ensina a Suite a reconhecer e editar o formato de um método que <strong>já existe</strong> na ROM hack. Os métodos originais ficam protegidos para não serem substituídos acidentalmente.</p>
+
+<h6>Salvar evoluções e Import/Export</h6>
+<p>Depois de ajustar as condições, o usuário grava as evoluções da espécie pelo botão <strong>Salvar</strong> da coluna esquerda ou pelo atalho <code>Ctrl+S</code>.</p>
+<p>Quando Evolutions está aberta, <strong>Import</strong> e <strong>Export</strong> trabalham apenas com os registros de evolução do Pokémon atual, em um arquivo JSON específico dessa aba.</p>
+<p>A importação carrega os novos valores para revisão, sem gravar imediatamente na ROM. Se o arquivo pertence a outra espécie, a Suite pede confirmação antes de aplicar os dados ao Pokémon selecionado.</p>
+<p>A Suite procura respeitar a quantidade de posições configurada, preservar campos extras e impedir que a gravação de uma evolução altere dados de outras abas.</p>
+
+<h5 id="pokemon-learnsets">Aba Learnsets: golpes aprendidos e compatibilidades</h5>
+<p>A aba <strong>Learnsets</strong> reúne diferentes formas pelas quais um Pokémon pode aprender golpes. Ela é dividida em três áreas: <strong>Golpes por Nível</strong>, <strong>TM List</strong> e <strong>Tutors</strong>.</p>
+<p>Essa separação ajuda a distinguir os golpes adquiridos naturalmente ao subir de nível daqueles ensinados por máquinas ou personagens especiais.</p>
+
+<h6>Golpes por Nível</h6>
+<p>O painel <strong>Golpes por Nível</strong> lista o nível e o golpe correspondente de cada entrada. Por exemplo, um Pokémon pode aprender Tackle em um nível inicial e outro golpe mais poderoso ao avançar.</p>
+<p>Ao selecionar uma entrada, os controles abaixo permitem escolher outro <strong>Nível</strong> e outro <strong>Move</strong>. O botão <strong>Alterar golpe</strong> prepara a mudança na lista.</p>
+<p>Um contador mostra quantos golpes estão configurados para aquele Pokémon e informa os limites reconhecidos para o formato da tabela. O painel também identifica o tipo de estrutura utilizada na ROM quando ela é reconhecida.</p>
+<p>Dependendo do layout da ROM hack, algumas estruturas podem ter limites e necessidades de espaço diferentes. Por isso a Suite confere o formato carregado antes de realizar alterações.</p>
+
+<h6>Setas ▲ e ▼: mudar a ordem dos golpes</h6>
+<p>As setas <strong>▲</strong> e <strong>▼</strong> permitem mover um golpe selecionado para uma posição anterior ou posterior da lista.</p>
+<p><strong>Atenção:</strong> esses comandos de reordenação possuem gravação própria e podem <strong>salvar imediatamente a nova ordem na ROM</strong>, após as verificações necessárias. Portanto, não devem ser confundidos com a simples edição de um campo ainda em rascunho.</p>
+<p>A ordem dos registros pode ser relevante para a maneira como o jogo lê ou apresenta a sequência de aprendizado.</p>
+
+<h6>Offset / Estrutura e Gerenciar...</h6>
+<p>O grupo <strong>Offset / Estrutura</strong> mostra onde a lista de golpes por nível está armazenada e informa quantos dados fazem parte dela.</p>
+<p>O botão <strong>Gerenciar...</strong> abre os recursos de ajuste da estrutura, incluindo a possibilidade de <strong>redimensionar ou mover o learnset</strong> quando ele não cabe mais no espaço disponível.</p>
+<p>A Suite pode procurar espaço livre respeitando a configuração geral da ROM. Quando existem registros compartilhados ou endereços reapontados, são feitas verificações adicionais para evitar modificar dados usados por outros Pokémon.</p>
+<p>Apenas abrir essa janela e preparar uma nova posição <strong>não grava automaticamente a mudança</strong>. Quando aplicável, a confirmação final ocorre pelo salvamento contextual da aba.</p>
+
+<h6>TM List: golpes ensinados por TM/HM</h6>
+<p>O grupo <strong>TM List</strong> mostra os golpes associados às máquinas da ROM e indica quais deles o Pokémon selecionado pode aprender.</p>
+<p>Cada linha possui uma caixa de seleção: <strong>marcada</strong> significa que a espécie é compatível com aquele golpe; <strong>desmarcada</strong> significa que ela não possui essa compatibilidade.</p>
+<p>Os botões de alteração permitem editar qual golpe está associado a uma entrada da lista global de TMs/HMs, quando o formato da ROM suporta essa operação.</p>
+<p>É importante diferenciar as duas mudanças: <strong>marcar a compatibilidade</strong> afeta o Pokémon selecionado; <strong>substituir um golpe da TM</strong> pode afetar o funcionamento dessa máquina para todo o jogo, não apenas para uma espécie.</p>
+
+<h6>Tutors: golpes ensinados por Move Tutors</h6>
+<p>O painel <strong>Tutors</strong> funciona de forma semelhante ao de TMs, mas representa os golpes ensinados por personagens que atuam como <strong>Move Tutors</strong>.</p>
+<p>O usuário pode consultar a lista, marcar as compatibilidades do Pokémon e, onde permitido, modificar qual Move corresponde a uma entrada da tabela de Tutors.</p>
+<p><strong>Compatibilidade:</strong> Emerald, FireRed e LeafGreen possuem estruturas de Tutors reconhecidas pelo editor. As ROMs originais de <strong>Ruby e Sapphire</strong> não utilizam essa mesma tabela genérica; por isso, o painel pode aparecer desabilitado nessas versões.</p>
+<p>Uma ROM hack só terá novos Move Tutors em funcionamento se os personagens, scripts e rotinas correspondentes já tiverem sido implementados no jogo.</p>
+
+<h6>Contadores de compatibilidade e navegação</h6>
+<p>Os painéis de TM List e Tutors apresentam contadores que ajudam a comparar quantos golpes estão habilitados para a espécie com o total de entradas configuradas na tabela.</p>
+<p>A compatibilidade pode ser alterada diretamente pelas caixas de seleção, inclusive com o teclado. Isso facilita trabalhar em espécies que possuem uma lista extensa de máquinas ou Tutors.</p>
+<p>Os nomes dos golpes acompanham a tabela reconhecida pela Suite. Caso sejam renomeados no Move Editor, a listagem pode refletir os nomes atualizados.</p>
+
+<h6>PokéAPI dos golpes por nível</h6>
+<p>A área de Golpes por Nível conta com controles <strong>PokéAPI</strong> para consultar listas de aprendizado externas e compará-las com o Pokémon da ROM atual.</p>
+<p>Essa consulta pode ajudar a preencher ou revisar uma lista, mas a Suite verifica quais golpes realmente existem na ROM antes de preparar as alterações.</p>
+<p>Se o golpe sugerido não existir, utilizar outro ID no lugar dele poderia ensinar o Move errado. Por isso, diferenças de nomenclatura ou ausência de uma entrada são sinalizadas para revisão em vez de serem aplicadas cegamente.</p>
+
+<h6>Salvar e arquivos de Learnsets</h6>
+<p>Ao usar <strong>Salvar</strong> ou <code>Ctrl+S</code> com Learnsets ativa, a Suite grava as alterações compatíveis dessa aba, incluindo os dados de golpes por nível e as compatibilidades marcadas.</p>
+<p>Os botões gerais <strong>Import</strong> e <strong>Export</strong> utilizam JSON próprio da aba. O arquivo pode conter golpes por nível, listas de TM/HM e Tutors e informações sobre quais deles o Pokémon pode aprender.</p>
+<p>O Import permite conferir os valores antes de salvar e não deve usar endereços vindos de outra ROM como se fossem endereços seguros da ROM atual.</p>
+<p>Trocar de Pokémon com alterações pendentes aciona os avisos gerais do editor para evitar descartar uma lista ainda não salva.</p>
+
+
+<h5 id="pokemon-egg-moves">Aba Egg Moves: golpes herdados por reprodução</h5>
+<p>A aba <strong>Egg Moves</strong> permite editar os golpes que uma espécie pode herdar por meio do sistema de reprodução do jogo. Esses golpes são diferentes daqueles aprendidos ao subir de nível ou por TM/HM.</p>
+<p>Um Pokémon pode possuir vários Egg Moves, dependendo das regras do jogo e do conjunto de dados configurado para sua espécie.</p>
+
+<h6>Lista de Egg Moves e contador</h6>
+<p>O painel principal mostra os Egg Moves reconhecidos para a espécie selecionada e um contador com o total correspondente.</p>
+<p>Quando uma espécie não possui golpes desse tipo, a própria lista informa que não há Egg Moves configurados, sem exibir uma entrada fictícia.</p>
+<p>O seletor de golpes permite pesquisar entre os Moves reconhecidos na ROM, utilizando os nomes atuais do projeto.</p>
+
+<h6>Adicionar, Alterar e Remover</h6>
+<p>Os três botões principais permitem administrar a lista:</p>
+<ul>
+<li><strong>Adicionar:</strong> inclui um novo Move entre os Egg Moves da espécie;</li>
+<li><strong>Alterar:</strong> troca o golpe selecionado por outro;</li>
+<li><strong>Remover:</strong> retira o golpe selecionado da lista.</li>
+</ul>
+<p>Esses comandos modificam inicialmente os dados em edição. <strong>Não é necessário gravar a ROM a cada clique</strong>; é possível organizar a lista e depois salvar o conjunto.</p>
+<p>A Suite verifica os IDs dos golpes e procura impedir entradas duplicadas ou inválidas, que poderiam causar problemas ao reorganizar a tabela.</p>
+
+<h6>Expansão automática da tabela de Egg Moves</h6>
+<p>A opção <strong>Expansão automática</strong> facilita a inclusão de novos golpes quando a tabela não possui espaço suficiente no local atual.</p>
+<p>Com essa opção ativada, a Suite pode procurar uma nova região livre, mover a tabela e atualizar suas referências conhecidas durante o salvamento.</p>
+<p>Isso ajuda em ROM hacks que acrescentam novos Egg Moves sem exigir que o usuário informe manualmente um endereço para cada ampliação.</p>
+<p>O editor também apresenta informações sobre o <strong>espaço utilizado, a capacidade da tabela e os limites reconhecidos</strong>. Esses dados ajudam a saber quando uma expansão será necessária.</p>
+<p><strong>A expansão aumenta a tabela de Egg Moves, mas não cria novos golpes na engine.</strong> Os Moves que serão cadastrados já precisam existir na ROM.</p>
+
+<h6>Segurança de tabelas compartilhadas e referências</h6>
+<p>A tabela de Egg Moves costuma ser compartilhada por diversas espécies. Por isso, não basta modificar isoladamente a lista de um Pokémon: a Suite precisa manter a tabela geral organizada para que os dados das outras espécies continuem corretos.</p>
+<p>Antes de mover a tabela, a ferramenta verifica suas referências conhecidas e procura evitar alterações quando existem referências adicionais que não consegue atualizar com segurança.</p>
+<p>Ao gravar uma nova tabela em outra região, os dados anteriores podem ser preservados por segurança, especialmente quando ainda existe a possibilidade de outra rotina utilizá-los.</p>
+
+<h6>Import/Export e salvamento</h6>
+<p>Com Egg Moves selecionada, os botões gerais <strong>Import</strong> e <strong>Export</strong> trabalham com a lista de golpes da espécie atual e utilizam um arquivo JSON específico.</p>
+<p>Importar não significa gravar imediatamente. Os novos golpes entram na edição para conferência, e o usuário confirma a operação pelo botão <strong>Salvar</strong> da coluna esquerda ou pelo atalho <code>Ctrl+S</code>.</p>
+<p>A Suite confere se os golpes do arquivo existem na ROM e evita utilizar endereços de outra ROM como destinos automáticos de gravação.</p>
+
+<h6>PokéAPI de Egg Moves</h6>
+<p>A integração com a <strong>PokéAPI</strong> permite consultar golpes herdados por reprodução a partir de dados externos e compará-los com os disponíveis no projeto.</p>
+<p>Quando um Move existe na PokéAPI mas não está presente na ROM hack, a diferença deve ser revisada. A Suite procura preservar os dados personalizados que não possam ser relacionados com segurança.</p>
+<p>As opções de revisão, aplicação e salvamento seguem o funcionamento geral da PokéAPI explicado mais adiante.</p>
+
+<h5 id="pokemon-pokedex">Aba Pokédex: informações exibidas no jogo</h5>
+<p>A aba <strong>Pokédex</strong> permite editar informações usadas nas páginas de registro de cada espécie: numeração, classificação, cor, altura, peso, descrições e comparação de tamanho.</p>
+<p>Esses dados estão relacionados ao que o jogador vê ao consultar a Pokédex e são diferentes dos atributos de batalha editados em Base Stats.</p>
+
+<h6>Ordem da Déx: National, Hoenn/Regional e Hoenn to Nat</h6>
+<p>O grupo <strong>Ordem da Déx</strong> contém os números que relacionam uma espécie às entradas da Pokédex.</p>
+<ul>
+<li><strong>National:</strong> número da espécie na National Pokédex;</li>
+<li><strong>Hoenn ou Regional:</strong> número que a espécie ocupa na Pokédex regional do jogo;</li>
+<li><strong>Hoenn to Nat:</strong> correspondência utilizada em ROMs que possuem uma tabela própria para relacionar posições regionais e nacionais.</li>
+</ul>
+<p>Algumas ROMs apresentam nomes diferentes para esses campos e nem todas utilizam a mesma tabela de correspondência. A Suite ajusta a disponibilidade dos controles conforme a ROM.</p>
+<p><strong>Alterar a numeração não acrescenta automaticamente uma espécie nova nem expande a Pokédex.</strong> Ela modifica os registros reconhecidos no projeto.</p>
+
+<h6>Uma regra especial ao mudar National</h6>
+<p>O campo <strong>National</strong> merece atenção porque define qual entrada de informações da Pokédex pertence àquela espécie.</p>
+<p>Para evitar gravar dados de um Pokémon na entrada de outro, a Suite não permite que uma mudança de National seja salva ao mesmo tempo em que outras informações detalhadas daquela entrada estejam sendo modificadas.</p>
+<p>O procedimento recomendado é simples: <strong>primeiro altere National e salve</strong>; depois confira os dados carregados para a nova entrada, faça as demais edições e salve novamente.</p>
+<p>Isso evita, por exemplo, que uma descrição preparada para uma espécie seja gravada acidentalmente na entrada da outra.</p>
+
+<h6>Dados da Pokédex: Espécie e Cor</h6>
+<p>O campo <strong>Espécie</strong> permite editar a classificação apresentada na Pokédex, como <em>Seed Pokémon</em> para Bulbasaur ou outra categoria escolhida pelo autor.</p>
+<p>Esse texto não é o mesmo que o <strong>nome principal da espécie</strong>, alterado pelo botão Renomear da coluna esquerda. São informações independentes usadas em locais diferentes do jogo.</p>
+<p>O campo <strong>Cor (Base Stats)</strong> define a cor de classificação associada ao Pokémon, utilizada pelas regras e interfaces que consultam esse dado.</p>
+<p>Apesar de aparecer na aba Pokédex, essa cor é armazenada junto de informações internas de Base Stats. A Suite cuida dessa diferença para que salvar a cor não substitua os demais atributos-base.</p>
+
+<h6>Altura e Peso</h6>
+<p>O grupo <strong>Altura e Peso</strong> permite alterar as medidas registradas para a espécie.</p>
+<p>Os valores são apresentados com referências como <strong>Height, Meters, Feet, Weight, Kilograms e Pounds</strong>, ajudando a interpretar os números que serão usados pelo jogo.</p>
+<p>As medidas informadas fazem parte da descrição da espécie e não mudam automaticamente o tamanho dos sprites. A aparência na batalha é tratada separadamente na aba Sprites.</p>
+
+<h6>Size Comparison: comparação com um treinador</h6>
+<p>O painel <strong>Size Comparison</strong> mostra visualmente o Pokémon ao lado de um treinador, permitindo conferir como a comparação de tamanho aparecerá.</p>
+<p>Os controles <strong>Scale</strong> e <strong>Offset</strong>, disponíveis para Pokémon e Trainer, ajudam a ajustar as proporções e posições das imagens nessa comparação.</p>
+<p>O campo <strong>Trainer ID</strong> escolhe qual gráfico de treinador será utilizado na <strong>prévia</strong>. Alterar esse ID não substitui permanentemente os gráficos dos treinadores na ROM.</p>
+<p>Essas opções de Size Comparison não mudam os valores de HP, Attack ou outros atributos de batalha; servem para a representação visual da espécie na Pokédex.</p>
+
+<h6>Descrição e páginas da Pokédex</h6>
+<p>O painel de <strong>Descrição</strong> permite escrever o texto que o jogador encontrará ao consultar o registro do Pokémon. É possível ajustar a redação, corrigir erros ou personalizar a descrição para uma ROM hack.</p>
+<p>Há um indicador <strong>Length</strong> que ajuda a acompanhar o espaço utilizado pelo texto. O campo <strong>Offset</strong> informa onde a descrição está armazenada.</p>
+<p>Algumas ROMs possuem mais de uma página de descrição. Nesses casos, a Suite apresenta também um painel de <strong>Página 2</strong>, com seus próprios campos e contador.</p>
+<p>Os campos aceitam o padrão de caracteres utilizado pelo projeto e permitem escrever textos em várias linhas. Como as ROMs de GBA não utilizam texto exatamente como um editor moderno, a Suite considera o tamanho real do texto convertido antes de gravá-lo.</p>
+
+<h6>Repoint da descrição e textos maiores</h6>
+<p>O botão <strong>Repoint</strong> permite indicar outro endereço válido para uma descrição já existente. Ele prepara essa alteração para revisão; <strong>clicar em Repoint não salva imediatamente a ROM</strong>.</p>
+<p>Quando o novo texto é maior que o espaço disponível ou a descrição original está sendo compartilhada, a Suite pode procurar outra área livre e atualizar o endereço durante o salvamento.</p>
+<p>Essa proteção ajuda a evitar que a descrição de um Pokémon modifique a de outro por acidente.</p>
+<p><strong>Não é necessário escolher manualmente um Offset para apenas escrever um texto maior.</strong> O processo automático deve ser preferido quando a ROM e a estrutura da descrição estão corretamente reconhecidas.</p>
+
+<h6>Import/Export e Salvar Pokédex</h6>
+<p>Com a aba Pokédex selecionada, <strong>Import</strong> e <strong>Export</strong> trabalham com os dados dessa seção, utilizando um arquivo JSON.</p>
+<p>O Import apresenta as informações na edição atual, mas não utiliza cegamente os endereços de descrição de outra ROM. Os dados são preparados para a estrutura do projeto aberto.</p>
+<p>A gravação ocorre por <strong>Salvar</strong> ou <code>Ctrl+S</code>, com as verificações necessárias para proteger a numeração, a descrição e os demais campos.</p>
+<p>Se o arquivo importado foi produzido para outro Pokémon, a Suite pede confirmação antes de aplicar os valores na entrada selecionada.</p>
+
+<h6>PokéAPI da Pokédex</h6>
+<p>A integração com a <strong>PokéAPI</strong> pode auxiliar na revisão de dados como categoria, altura, peso, cor e descrição da espécie.</p>
+<p>Para textos descritivos, a janela de consulta permite considerar informações como <strong>geração, jogo e idioma</strong>, porque um Pokémon pode possuir descrições diferentes em jogos distintos.</p>
+<p>Os números de National e Regional, assim como as configurações de Size Comparison, não devem ser substituídos automaticamente por informações externas sem relação segura com a estrutura da ROM.</p>
+
+<h5 id="pokemon-pokeapi">Integração PokéAPI: consultar, comparar e aplicar informações</h5>
+<p>Além dos controles apresentados em cada aba, a Release Inicial oferece integração com a <strong>PokéAPI</strong> em <strong>Base Stats, Evolutions, Learnsets, Egg Moves e Pokédex</strong>. Essa integração pode ajudar a consultar informações de Pokémon e agilizar o preenchimento de dados conhecidos.</p>
+<p>A aba <strong>Sprites</strong> não utiliza esse mesmo processo de consulta textual: seus gráficos são tratados pelos comandos de PNG e Repoint.</p>
+
+<h6>PokéAPI, Consultar, Revisar e botão de aliases</h6>
+<p>Em uma aba compatível, a opção <strong>PokéAPI</strong> ativa o modo de consulta. O botão ao lado permite consultar ou revisar os dados correspondentes àquele Pokémon e àquela aba.</p>
+<p>Conforme a operação avança, o botão pode mostrar estados como <strong>Consultar</strong>, <strong>Obtendo...</strong>, <strong>Revisar</strong>, <strong>Parcial</strong>, <strong>Atualizado</strong> ou <strong>Erro</strong>. Essas mensagens ajudam a acompanhar o processo sem precisar adivinhar se uma consulta terminou.</p>
+<p>O botão <strong>...</strong> abre as configurações de <strong>aliases</strong>, utilizadas para relacionar nomes ou formas reconhecidos pela PokéAPI com os nomes que existem na ROM hack.</p>
+<p>Isso é especialmente útil quando o projeto utiliza nomes personalizados, espécies expandidas ou Items com IDs diferentes dos dados externos.</p>
+
+<h6>Revisão antes da aplicação</h6>
+<p>As informações consultadas podem ser comparadas com os dados atuais da ROM antes de serem aplicadas. A janela de revisão ajuda a identificar quais campos são compatíveis, quais precisam de atenção e quais devem ser preservados.</p>
+<p>Por exemplo, se a PokéAPI sugere um Move que ainda não existe na ROM, a Suite não deve simplesmente utilizar o mesmo número de ID externo, pois ele pode representar outro golpe dentro do projeto.</p>
+<p>Da mesma maneira, uma condição de evolução pertencente a gerações mais recentes não deve ser gravada como se a engine original da terceira geração já soubesse executá-la.</p>
+
+<h6>Auto-Aplicar, Auto-Save e F5</h6>
+<p>As janelas de revisão oferecem preferências para automatizar parte do trabalho, como <strong>Auto-Aplicar</strong> e <strong>Auto-Save</strong>, onde disponíveis.</p>
+<p>Com <strong>Auto-Aplicar</strong>, a Suite pode preparar a aplicação dos dados durante a navegação da revisão. Com <strong>Auto-Save</strong>, os dados aplicados podem ser gravados pela mesma rotina de salvamento seguro utilizada pela aba.</p>
+<p>Quando Auto-Save está desligado, a aplicação normalmente gera um <strong>rascunho</strong> que precisa ser confirmado depois por Salvar ou <code>Ctrl+S</code>.</p>
+<p>O atalho <code>F5</code> executa a ação PokéAPI da aba ativa quando o modo está habilitado. Ele não é um comando para salvar toda a ROM.</p>
+<p>Antes de utilizar uma aplicação automática em massa, vale conferir as preferências e o comportamento da revisão, principalmente em uma ROM hack com nomes ou regras personalizadas.</p>
+
+<h6>Cache local e preservação de dados personalizados</h6>
+<p>Os dados obtidos pela PokéAPI podem ficar armazenados localmente por meio do gerenciamento <strong>PokéAPI Data</strong>, acessível na janela principal da Suite. Isso reduz consultas repetidas e pode permitir revisões sem internet quando os dados necessários já estiverem disponíveis.</p>
+<p>Em ROM hacks, nem toda informação externa deve substituir o conteúdo original do projeto. A Suite apresenta avisos sobre diferenças e oferece mecanismos de preservação para impedir que dados personalizados sejam trocados sem revisão.</p>
+<p><strong>A PokéAPI é uma fonte de consulta e apoio à edição — não uma atualização automática da engine da ROM.</strong></p>
+
+<h5 id="pokemon-seguranca">Salvamento, compatibilidade e cuidados gerais</h5>
+<p>O Pokémon Editor trabalha com diferentes tabelas que podem ser originais, expandidas, movidas ou compartilhadas entre espécies. Para reduzir o risco de alterações indevidas, a Suite procura conferir as informações antes de gravá-las e verificar o resultado das operações.</p>
+<p>O botão <strong>Salvar</strong> da coluna esquerda e o atalho <code>Ctrl+S</code> atuam de acordo com a aba ativa. Alguns comandos específicos, como importações de sprites, Repoint de gráficos e posições de batalha, utilizam seus próprios botões.</p>
+<p>Importações em JSON geralmente preparam os dados para revisão; por outro lado, algumas ações próprias dos gráficos ou a reordenação de golpes podem ter gravação direta. Por isso, <strong>confira a finalidade do botão antes de utilizá-lo</strong>.</p>
+<p>A Suite procura preservar dados compartilhados e recusar endereços incompatíveis ou alterações inesperadas. Essas proteções ajudam bastante, mas não substituem uma cópia de segurança da ROM e um teste posterior dentro do jogo.</p>
+<p>O suporte às ROMs originais de <strong>Pokémon Emerald, FireRed, LeafGreen, Ruby e Sapphire</strong> leva em consideração diferenças entre os jogos. Em ROM hacks, tabelas expandidas e funções personalizadas exigem que as estruturas correspondentes já estejam presentes e corretamente configuradas.</p>
+<p><strong>Resumo:</strong> o Pokémon Editor permite personalizar profundamente os Pokémon do jogo, mas editar um campo não significa instalar automaticamente uma nova mecânica. O resultado final depende tanto dos dados salvos quanto dos recursos que a ROM hack efetivamente implementou.</p>
+
+
+<h4 id="wild-encounter">Wild Encounter</h4>
+<p>O <strong>Wild Encounter</strong> permite consultar e modificar os Pokémon que aparecem naturalmente pelos mapas do jogo. Com ele, o usuário pode escolher quais espécies serão encontradas na grama, na água, ao usar Rock Smash ou ao pescar, além de ajustar os níveis em que esses Pokémon aparecem.</p>
+<p>A ferramenta também ajuda a organizar encontros em locais que ainda não possuem determinada categoria, recuperar informações de encontros com problemas e trabalhar com mapas que apresentam mais de uma variação de encontros.</p>
+<p>A janela da Release Inicial foi organizada em três partes: <strong>Maps</strong>, para escolher o local; <strong>Encounter Data</strong>, para editar os Pokémon; e <strong>Technical details</strong>, para consultar o estado das informações da ROM.</p>
+<nav class="changelog-toc" aria-label="Partes do Wild Encounter">
+  <strong>Conteúdo do Wild Encounter</strong>
+  <a href="#wild-maps">Maps e navegação</a>
+  <a href="#wild-types">Tipos de encontro</a>
+  <a href="#wild-slots">Pokémon e níveis</a>
+  <a href="#wild-rate">Encounter ratio</a>
+  <a href="#wild-variants">Variantes e locais especiais</a>
+  <a href="#wild-add-remove">Adicionar e remover áreas</a>
+  <a href="#wild-recovery">Recuperação de dados</a>
+  <a href="#wild-technical">Detalhes técnicos</a>
+  <a href="#wild-save">Salvar e segurança</a>
+</nav>
+
+<h5 id="wild-maps">Maps: lista de locais da ROM</h5>
+<p>O painel <strong>Maps</strong>, na parte esquerda, apresenta os locais do jogo organizados por grupos. Ao selecionar um mapa, a Suite carrega as informações de encontros selvagens correspondentes na parte direita.</p>
+<p>Quando a ROM possui nomes de mapas reconhecidos, eles aparecem acompanhados de seus números de identificação. Por exemplo, uma entrada pode ser apresentada com o nome de uma rota e os números do grupo e do mapa entre parênteses.</p>
+<p>Os números ajudam a identificar locais que possuem nomes semelhantes. Eles são utilizados apenas como referência: <strong>selecionar um mapa não muda seu nome nem modifica o cenário do jogo</strong>.</p>
+<p>Por padrão, a lista prioriza os locais que possuem encontros selvagens configurados. Se algum mapa apresentar dados de encontro inválidos, a Suite procura mantê-lo visível e indica a situação com um aviso, em vez de simplesmente escondê-lo.</p>
+
+<h5>Show locations without Wild Encounter</h5>
+<p>Acima da lista fica a opção <strong>Show locations without Wild Encounter</strong>, que permite mostrar também os mapas sem encontros selvagens configurados.</p>
+<p>Essa opção é útil quando o usuário deseja, por exemplo, adicionar Pokémon selvagens a um local que originalmente não possui encontros. Ao ativá-la, o mapa passa a aparecer na lista mesmo que ainda não tenha uma tabela própria de encontros.</p>
+<p><strong>Exibir um local vazio não cria encontros automaticamente.</strong> É necessário escolher o mapa, selecionar um Type de encontro, utilizar <strong>Add</strong> quando a operação estiver disponível e depois salvar.</p>
+<p>Desmarcar essa opção apenas filtra a lista exibida. Nenhum encontro da ROM é apagado por isso.</p>
+
+<h5 id="wild-types">Type: Grass, Water, Rock Smash e Fishing</h5>
+<p>O campo <strong>Type</strong> permite alternar entre as quatro categorias de encontros reconhecidas pelo editor:</p>
+<ul>
+<li><strong>Grass (Land):</strong> Pokémon encontrados ao caminhar por áreas que utilizam encontros terrestres, como grama alta ou cavernas;</li>
+<li><strong>Water:</strong> Pokémon encontrados ao se movimentar pela água, como ao utilizar Surf;</li>
+<li><strong>Rock Smash:</strong> Pokémon que podem aparecer ao quebrar rochas que utilizam essa mecânica;</li>
+<li><strong>Fishing:</strong> Pokémon encontrados por meio das diferentes varas de pesca.</li>
+</ul>
+<p>Cada categoria possui sua própria lista de Pokémon e sua própria taxa-base de encontros. Assim, o mesmo mapa pode possuir Pokémon diferentes na grama e na água, por exemplo.</p>
+<p>Se o Type escolhido não estiver configurado para o local, a Suite mostra essa informação em vez de inventar dados. Dependendo do estado do mapa, é possível criar a área pelo botão <strong>Add</strong>.</p>
+
+<h5 id="wild-slots">Tabela de encontros: Slots, níveis e espécies</h5>
+<p>A parte central de <strong>Encounter Data</strong> contém a tabela dos Pokémon que podem aparecer no Type selecionado. Cada linha representa uma <strong>posição de encontro</strong>, chamada de <em>slot</em>.</p>
+<p>A tabela apresenta:</p>
+<ul>
+<li><strong>Slot:</strong> posição do Pokémon na lista de encontros;</li>
+<li><strong>Min:</strong> menor nível em que aquele Pokémon pode aparecer;</li>
+<li><strong>Max:</strong> maior nível possível para aquele encontro;</li>
+<li><strong>Pokémon:</strong> espécie escolhida para a posição;</li>
+<li><strong>No.:</strong> ID da espécie reconhecido pela ROM;</li>
+<li><strong>Chance:</strong> probabilidade associada àquela posição;</li>
+<li><strong>Rod:</strong> vara de pesca correspondente, exibida quando o Type é Fishing.</li>
+</ul>
+<p>Por exemplo, se uma posição possui <strong>Min 5</strong>, <strong>Max 8</strong> e <strong>Zigzagoon</strong>, esse encontro pode gerar um Zigzagoon entre os níveis 5 e 8, conforme as regras do jogo.</p>
+<p>As opções de Pokémon utilizam os nomes reconhecidos no projeto, incluindo espécies de ROM hacks expandidas quando a tabela correspondente já está configurada na Suite. O campo <strong>No.</strong> acompanha a espécie selecionada, mas não é editado separadamente.</p>
+<p>É possível alterar <strong>Min</strong>, <strong>Max</strong> e <strong>Pokémon</strong> em cada linha. A Suite verifica, por exemplo, se o nível mínimo não ficou maior que o máximo antes de permitir a gravação.</p>
+
+<h5>Chance: como funcionam as probabilidades</h5>
+<p>A coluna <strong>Chance</strong> indica com que frequência cada posição pode ser escolhida <strong>depois que o jogo decide gerar um encontro daquela categoria</strong>.</p>
+<p>Nas estruturas originais da terceira geração, a distribuição entre as posições já faz parte do funcionamento do jogo. Por isso, o usuário pode trocar o Pokémon de uma posição, mas <strong>não altera diretamente o percentual da coluna Chance</strong>.</p>
+<p>Por exemplo, colocar um Pokémon raro em uma posição de <strong>1%</strong> mantém a chance correspondente àquela posição, enquanto colocá-lo em uma posição mais comum permite que ele apareça com maior frequência.</p>
+<p>Também é possível repetir a mesma espécie em mais de uma posição, com níveis diferentes. Nesse caso, a frequência combinada depende de quais posições podem selecionar aquele Pokémon.</p>
+
+<h5>Quantidade de Slots por Type</h5>
+<p>Os encontros originais são organizados em quantidades fixas de posições:</p>
+<ul>
+<li><strong>Grass (Land):</strong> 12 posições;</li>
+<li><strong>Water:</strong> 5 posições;</li>
+<li><strong>Rock Smash:</strong> 5 posições;</li>
+<li><strong>Fishing:</strong> 10 posições, divididas entre as três varas.</li>
+</ul>
+<p>O editor permite escolher os Pokémon e seus níveis dentro dessas posições. <strong>Ele não transforma livremente uma lista de 5 encontros em uma lista de 20</strong>, porque isso exigiria modificar também a lógica que o jogo utiliza para escolher cada posição.</p>
+<p>Esses limites correspondem ao formato original reconhecido pela Suite. ROM hacks que modificam profundamente esse formato precisam de compatibilidade específica.</p>
+
+<h5>Fishing: Old Rod, Good Rod e Super Rod</h5>
+<p>Ao selecionar <strong>Fishing</strong>, surge a coluna <strong>Rod</strong>, que organiza os dez encontros de pesca por vara:</p>
+<ul>
+<li><strong>Old Rod:</strong> 2 posições;</li>
+<li><strong>Good Rod:</strong> 3 posições;</li>
+<li><strong>Super Rod:</strong> 5 posições.</li>
+</ul>
+<p>Cada vara possui suas próprias chances entre as posições disponíveis. Dessa forma, um mesmo local pode oferecer Pokémon simples com a Old Rod e espécies diferentes com a Good Rod ou Super Rod.</p>
+<p>O usuário pode editar espécies e níveis normalmente, mas <strong>não move uma posição da Old Rod para a Super Rod apenas mudando seu nome</strong>. A divisão entre as varas é determinada pelo sistema de encontros do jogo.</p>
+
+<h5 id="wild-rate">Encounter ratio: frequência-base de encontros</h5>
+<p>O campo <strong>Encounter ratio</strong> controla o valor-base utilizado pelo jogo para determinar a frequência de encontros daquele Type no local selecionado.</p>
+<p>Ele pode ser ajustado por um <strong>campo numérico</strong> ou pelo <strong>controle deslizante</strong> logo abaixo. Ambos trabalham juntos: quando um valor é alterado, o outro acompanha.</p>
+<p>A faixa aceita pelo editor é de <strong>0 a 255</strong>. Ao lado, a Suite exibe uma referência percentual calculada conforme o jogo.</p>
+<p>É importante diferenciar esse valor da coluna Chance. <strong>Encounter ratio</strong> influencia a frequência com que o jogo tenta gerar um encontro; <strong>Chance</strong> indica qual Pokémon pode ser escolhido quando o encontro acontece.</p>
+<p>O percentual exibido é uma <strong>referência do cálculo-base</strong>, não uma promessa de que o jogador encontrará exatamente aquela quantidade de Pokémon a cada cem passos. O resultado real pode depender de condições e regras adicionais da engine.</p>
+
+<h5 id="wild-variants">Variant: mapas com mais de um conjunto de encontros</h5>
+<p>Alguns locais possuem <strong>mais de uma versão de sua lista de encontros</strong>. Nesses casos, o campo <strong>Variant</strong> aparece ao lado de Type para escolher qual conjunto o usuário deseja consultar.</p>
+<p>O exemplo mais conhecido é <strong>Altering Cave</strong>, que utiliza diferentes variantes conforme o estado da engine. A Suite permite consultar cada uma sem misturar seus Pokémon ou níveis com os das outras.</p>
+<p>Em situações reconhecidas, a lista pode mostrar informações como a posição da variante e o valor de <strong>VAR</strong> associado àquela entrada.</p>
+<p><strong>Salvar uma variante modifica somente a entrada selecionada.</strong> Isso evita alterar outras versões do mesmo local sem intenção.</p>
+<p>A existência de várias variantes na tabela não significa que todas serão utilizadas automaticamente durante o jogo. A escolha efetiva depende das condições implementadas na ROM.</p>
+
+<h5>Feebas e encontros especiais</h5>
+<p>Em determinadas versões da terceira geração, Pokémon como <strong>Feebas</strong> possuem regras especiais para aparecer. Na Route 119 de Emerald, por exemplo, sua aparição envolve posições específicas de pesca e condições determinadas pelo jogo.</p>
+<p>O Wild Encounter mostra os dados de encontros reconhecidos na tabela principal, mas <strong>nem toda regra especial da engine pode ser representada apenas pelas posições comuns de Fishing</strong>.</p>
+<p>Isso significa que trocar o Pokémon de um slot não equivale necessariamente a modificar toda a mecânica de Feebas. O editor apresenta avisos de comportamento especial onde consegue identificá-los, evitando tratar essas regras como encontros inteiramente comuns.</p>
+<p>Outros locais também podem possuir regras adicionais, como seleção de variantes ou condições específicas que a ROM utiliza para determinar os Pokémon disponíveis.</p>
+
+<h5 id="wild-add-remove">Add: criar uma nova área de encontros</h5>
+<p>O botão <strong>Add</strong> permite preparar uma área de encontros que ainda não existe no Type selecionado.</p>
+<p>Por exemplo, se um mapa já possui encontros em Grass, mas não possui encontros em Water, o usuário pode selecionar <strong>Water</strong> e utilizar Add para preparar essa nova lista.</p>
+<p>A Suite apresenta posições iniciais com dados válidos, que podem ser alterados antes do salvamento. O botão Add <strong>não grava a ROM imediatamente</strong>; primeiro é criado um rascunho que o usuário pode revisar.</p>
+<p>Ao clicar em <strong>Salvar</strong>, a Suite procura espaço livre para armazenar os novos encontros e atualiza as referências necessárias, desde que seja possível realizar a operação com segurança.</p>
+
+<h5>Adicionar encontros a um mapa sem Wild header</h5>
+<p>Se um mapa não possui nenhuma estrutura de encontros, ainda é possível iniciar a criação por meio de <strong>Show locations without Wild Encounter</strong> e <strong>Add</strong>, quando o formato da ROM permite essa operação.</p>
+<p>Nesse caso, a Suite precisa criar não apenas a lista de Pokémon, mas também o registro que liga o mapa a essa lista, conhecido como <strong>Wild header</strong>.</p>
+<p>A ferramenta tenta aproveitar a região da tabela principal quando existe espaço seguro. Se necessário, pode colocar a tabela em outra região e atualizar as referências reconhecidas.</p>
+<p>Em termos simples, isso permite começar a configurar encontros em um mapa que antes não tinha nenhum, <strong>sem exigir que o usuário informe manualmente todos os endereços</strong>.</p>
+<p>Essa operação altera estruturas importantes da ROM e só fica disponível quando o editor consegue validar o local e as referências necessárias.</p>
+
+<h5>Remove: retirar uma área de encontros</h5>
+<p>O botão <strong>Remove</strong> permite retirar do mapa o Type de encontro selecionado, como uma área de Rock Smash ou de Water que não será mais utilizada.</p>
+<p>A Suite pede confirmação porque, diferentemente da edição de um campo em rascunho, <strong>Remove executa a remoção após a confirmação</strong>.</p>
+<p>O procedimento retira a referência que fazia o jogo utilizar aquela área, mas <strong>preserva os dados antigos no local em que estavam armazenados</strong>. Isso evita apagar informações que possam ser utilizadas em outra parte da ROM hack.</p>
+<p>Na Release Inicial, remover a última área de um mapa <strong>não apaga fisicamente o Wild header vazio da tabela principal</strong>. A remoção completa desse registro faz parte de melhorias posteriores.</p>
+
+<h5 id="wild-recovery">Recreate: recuperar uma área inválida</h5>
+<p>Se uma área está configurada, mas contém endereços incorretos ou dados que a Suite não consegue interpretar com segurança, o editor pode apresentar o estado como <strong>Invalid</strong>.</p>
+<p>Nessas situações, o botão Add pode mudar para <strong>Recreate</strong>. Ele permite preparar uma nova área válida, em outro espaço disponível, sem tentar corrigir diretamente os bytes problemáticos.</p>
+<p>O usuário pode revisar os Pokémon, níveis e Encounter ratio antes de clicar em Salvar. A área antiga fica preservada, em vez de ser apagada automaticamente.</p>
+<p>Quando a recuperação não é segura ou o erro não pode ser identificado suficientemente, a Suite impede a gravação e apresenta uma explicação do problema.</p>
+
+<h5 id="wild-technical">Technical details: informações de diagnóstico</h5>
+<p>O painel <strong>Technical details</strong> reúne informações úteis para quem precisa entender como aquele mapa está configurado dentro da ROM.</p>
+<p>Ele mostra, entre outros dados:</p>
+<ul>
+<li><strong>Wild header:</strong> onde fica o registro de encontros do mapa;</li>
+<li><strong>Structure status:</strong> se a estrutura foi reconhecida normalmente, apresenta um aviso ou contém erros;</li>
+<li><strong>Engine behavior:</strong> se o local segue o comportamento comum ou possui alguma regra especial identificada;</li>
+<li><strong>Variants:</strong> quantas variações foram encontradas para aquele mapa;</li>
+<li><strong>Current variant:</strong> qual variação está selecionada, quando existe mais de uma.</li>
+</ul>
+<p>Abaixo fica uma tabela com o estado de <strong>Grass, Water, Rock Smash e Fishing</strong>, incluindo as localizações das informações e listas de Pokémon. Essas localizações aparecem como <strong>Info offset</strong> e <strong>Slots offset</strong>.</p>
+<p>Esses endereços são apresentados para consulta. <strong>Não é necessário conhecer hexadecimal para editar os encontros comuns</strong>; os campos principais de Pokémon e nível já fazem essa parte de forma visual.</p>
+<p>Quando existem erros ou avisos, o painel apresenta detalhes adicionais para ajudar a identificar qual área está com problemas.</p>
+
+<h5>Compatibilidade com ROMs originais e ROM hacks</h5>
+<p>O editor reconhece as estruturas originais de <strong>Pokémon Emerald, FireRed, LeafGreen, Ruby e Sapphire</strong>, nas versões suportadas pela Suite.</p>
+<p>Em uma ROM hack, a tabela principal de encontros pode ter sido movida ou ampliada. A Suite procura localizar a estrutura correta por meio de referências e verificações, em vez de presumir que todas as ROMs armazenam os dados exatamente no mesmo endereço.</p>
+<p>Por segurança, encontrar uma sequência de dados parecida com encontros selvagens <strong>não é suficiente para autorizar uma gravação</strong>. O editor precisa confirmar que realmente pertence à estrutura utilizada pelo jogo.</p>
+<p>ROM hacks com engines de encontros totalmente personalizadas podem exigir suporte adicional e não devem ser tratadas como equivalentes às ROMs originais apenas pelo nome do jogo.</p>
+
+<h5 id="wild-save">Salvar, Ctrl+S e alterações pendentes</h5>
+<p>Depois de alterar espécies, níveis ou Encounter ratio, o usuário pode clicar em <strong>Salvar</strong> ou utilizar <code>Ctrl+S</code> para gravar a área selecionada.</p>
+<p>Enquanto existem alterações pendentes, o título da janela apresenta um <strong>asterisco (*)</strong>. Antes de trocar de mapa, Type ou Variant, ou de fechar o editor, a Suite oferece as opções de salvar, descartar ou cancelar, evitando que o rascunho seja perdido sem aviso.</p>
+<p>O salvamento confere se os dados originais continuam como estavam quando foram carregados. Isso ajuda a impedir que a Suite sobrescreva silenciosamente mudanças realizadas por outro programa ou editor enquanto a janela estava aberta.</p>
+<p>Depois de gravar, a ferramenta lê novamente os dados e verifica se o resultado corresponde ao esperado. Caso encontre uma falha durante operações protegidas, utiliza mecanismos de recuperação disponíveis para evitar uma alteração incompleta.</p>
+
+<h5>O que o Wild Encounter não faz sozinho</h5>
+<p>O Wild Encounter trabalha com os <strong>registros de encontros selvagens</strong>. Ele não cria mapas, não desenha terrenos, não adiciona espécies novas ao jogo e não instala rotinas especiais de batalha.</p>
+<p>Da mesma forma, modificar a tabela de um mapa não significa configurar automaticamente todas as condições especiais que scripts ou outras partes da engine podem utilizar.</p>
+<p>Antes de realizar alterações grandes, especialmente em mapas que utilizam variantes ou mecânicas especiais, é recomendado manter um <strong>backup da ROM</strong> e testar os encontros dentro do jogo.</p>
+<p><strong>Nota sobre as versões:</strong> a busca dedicada de mapas por <code>Ctrl+F</code>, a remoção física de Wild headers vazios e alguns refinamentos de compatibilidade e interface pertencem à evolução posterior do editor, documentada na <strong>v0.02</strong>, e não foram apresentados aqui como funções da Release Inicial.</p>
+
+</article>
