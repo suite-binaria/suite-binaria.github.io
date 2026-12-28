@@ -1,0 +1,52 @@
+<article class="changelog-article" lang="pt-BR">
+<h3>Suite Binária v0.03 — Changelog</h3>
+<h4>1. Strings e Comandos</h4>
+<ul>
+<li>Expandida a pré-visualização de fontes, cores e comandos especiais para os campos de descrição dos editores Item, Ability, Move e Pokémon (Pokédex).</li>
+<li>Padronizado o processamento visual dos comandos do Charmap, mantendo a compatibilidade com formatos como <code>&lt;COLOR_RED&gt;</code> e <code>[COLOR_RED]</code>.</li>
+<li>Aprimorada a atualização do Charmap ao alternar entre ROMs, preservando a integridade dos textos e dados gravados.</li>
+</ul>
+<h4>2. Verificação de Integridade da ROM</h4>
+<ul>
+<li>Adicionada uma opção em Configurações para desativar a verificação SHA-256 ao abrir projetos, permitindo utilizar ROMs modificadas externamente sem alertas de divergência.</li>
+</ul>
+<h4>3. Janelas</h4>
+<p><strong>Correções:</strong></p>
+<ul>
+<li>Removida a maximização automática das janelas PokéAPI, padronizando sua abertura centralizada e permitindo ajustar e salvar o tamanho desejado.</li>
+</ul>
+<h4>4. Egg Moves</h4>
+<ul>
+<li>Adicionado suporte à seleção e consulta de formas alternativas, com identificação individual dos Pokémon.</li>
+</ul>
+<h4>5. Identificação dos Pokémon</h4>
+<ul>
+<li>Implementado o vínculo persistente entre ROM, ID interno e forma PokéAPI, evitando confusões entre Pokémon com nomes iguais nos diferentes editores.</li>
+</ul>
+<h4>6. Configurações de Formas</h4>
+<ul>
+<li>Aprimorado o gerenciamento de aliases, com migração automática das configurações antigas de formas reconhecidas, preservando os arquivos e as demais preferências.</li>
+</ul>
+<h4>7. PokéAPI — Consultas e Navegação</h4>
+<ul>
+<li>Corrigidas falhas nas consultas de Pokémon com nomes repetidos, incluindo evoluções finais e espécies com formas alternativas.</li>
+<li>Aprimorada a navegação em Base Stats, impedindo a exibição de formas e habilidades do Pokémon anterior e tornando os erros de consulta mais claros.</li>
+<li>Otimizada a identificação dos Pokémon e das formas nas cinco abas, evitando buscas e leituras de aliases repetidas.</li>
+<li>Aprimorado o reaproveitamento do cache de Base Stats, Learnsets, Egg Moves, Evolutions e Pokédex, com atualização automática quando os dados locais mudam.</li>
+<li>Preservadas as configurações de ROM, aliases por ID, seleção de geração e opções de aplicação e salvamento.</li>
+</ul>
+<h4>7.1. PokéAPI Aliases e Desempenho</h4>
+<ul>
+<li>Corrigida a gravação automática de aliases durante a navegação e aplicação de dados em Base Stats.</li>
+<li>Otimizada a abertura de PokéAPI - Aliases e a pesquisa de Pokémon, reduzindo operações repetitivas.</li>
+<li>Padronizados os seletores de Pokémon/Formas, com pesquisa por nome e sugestões de variedades, preservando os aliases existentes.</li>
+</ul>
+<h4>7.2. PokéAPI — Abertura e Carregamento de Aliases</h4>
+<ul>
+<li>Otimizada a abertura de PokéAPI - Aliases, carregando os vínculos progressivamente e evitando a construção antecipada de abas não acessadas.</li>
+<li>Preservados os aliases existentes durante o carregamento, a navegação e o salvamento, mantendo as funcionalidades de pesquisa e seleção.</li>
+<li>Corrigido um erro que raramente ocorria na abertura das janelas PokéAPI de Base Stats, Egg Moves e Pokédex.</li>
+<li>Ao salvar um alias, a Suite agora reavalia o Pokémon atualmente selecionado, sem precisar navegar para outro e voltar para carregar e aplicar seus dados.</li>
+<li>O painel Avisos/Preservados começa recolhido e não se expande mais automaticamente quando surge um aviso novo, uma falha de consulta ou uma informação sobre alias.</li>
+</ul>
+</article>
